@@ -5,8 +5,8 @@
 window.TWENO_CONFIG = {
   owner: "narotechindia-code",
   repo: "Tweno",
-  version: "1.0.0",
-  tag: "v1.0.0",
+  version: "1.1.0",
+  tag: "v1.1.0",
   license: "ISC",
   branch: "main",
   get repoUrl() {

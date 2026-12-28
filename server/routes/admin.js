@@ -219,7 +219,7 @@ router.post('/organizations/wizard', requireSuperAdmin, (req, res) => {
   const {
     name, legal_name, business_email, phone, website, industry,
     country = 'India', state, city, address, timezone = 'Asia/Kolkata', currency = 'INR', language = 'en', plan = 'Enterprise',
-    whatsapp_enabled = true, email_enabled = true, sms_enabled = false, ai_enabled = true, developer_api_enabled = true, media_library_enabled = true,
+    whatsapp_enabled = true, email_enabled = true, sms_enabled = false, telegram_enabled = false, discord_enabled = false, ai_enabled = true, developer_api_enabled = true, media_library_enabled = true,
     whatsapp_provider = 'WAHA', whatsapp_session = '', email_provider = 'Zoho / SMTP', email_mailbox = '', sms_provider = 'Fast2SMS', sms_sender_id = 'TWENO',
     admin_name, admin_email, admin_phone, admin_role = 'Super Admin',
     app_name, logo_url, favicon_url, whatsapp_display_name, email_display_name, primary_color = '#2563eb', secondary_color = '#3b82f6',
@@ -246,13 +246,13 @@ router.post('/organizations/wizard', requireSuperAdmin, (req, res) => {
       INSERT INTO organizations (
         id, name, legal_name, slug, business_email, phone, website, industry,
         country, state, city, address, timezone, currency, language,
-        plan, status, whatsapp_enabled, email_enabled, sms_enabled, ai_enabled,
+        plan, status, whatsapp_enabled, email_enabled, sms_enabled, telegram_enabled, discord_enabled, ai_enabled,
         developer_api_enabled, media_library_enabled, flow_builder_enabled, automation_enabled,
         created_at, updated_at
       ) VALUES (
         ?, ?, ?, ?, ?, ?, ?, ?,
         ?, ?, ?, ?, ?, ?, ?,
-        ?, 'active', ?, ?, ?, ?,
+        ?, 'active', ?, ?, ?, ?, ?, ?,
         ?, ?, 1, 1,
         ?, ?
       )
@@ -263,7 +263,7 @@ router.post('/organizations/wizard', requireSuperAdmin, (req, res) => {
       country, state || null, city || null, address || null,
       timezone, currency, language,
       plan,
-      whatsapp_enabled ? 1 : 0, email_enabled ? 1 : 0, sms_enabled ? 1 : 0, ai_enabled ? 1 : 0,
+      whatsapp_enabled ? 1 : 0, email_enabled ? 1 : 0, sms_enabled ? 1 : 0, telegram_enabled ? 1 : 0, discord_enabled ? 1 : 0, ai_enabled ? 1 : 0,
       developer_api_enabled ? 1 : 0, media_library_enabled ? 1 : 0,
       now, now
     );
@@ -340,6 +340,8 @@ router.post('/organizations/wizard', requireSuperAdmin, (req, res) => {
       if (whatsapp_enabled) scopes.push('whatsapp.send', 'whatsapp.read');
       if (email_enabled) scopes.push('email.send', 'email.read');
       if (sms_enabled) scopes.push('sms.send');
+      if (telegram_enabled) scopes.push('telegram.send', 'telegram.read');
+      if (discord_enabled) scopes.push('discord.send', 'discord.read');
 
       db.prepare(`
         INSERT INTO api_keys (id, organization_id, name, key_prefix, key_secret, secret_hash, permissions, environment, rate_limit_per_min, inactivity_timeout_days, status, created_at)
@@ -368,7 +370,9 @@ router.post('/organizations/wizard', requireSuperAdmin, (req, res) => {
         enabledChannels: {
           whatsapp: !!whatsapp_enabled,
           email: !!email_enabled,
-          sms: !!sms_enabled
+          sms: !!sms_enabled,
+          telegram: !!telegram_enabled,
+          discord: !!discord_enabled
         },
         adminUser: {
           id: adminUserId,

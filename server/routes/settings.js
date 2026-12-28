@@ -277,9 +277,24 @@ router.put('/channels/:channel', (req, res) => {
   const { provider, is_enabled = true, sender_identity, config_json = {} } = req.body;
   const now = new Date().toISOString();
 
-  if (!['whatsapp', 'email', 'sms'].includes(channel)) {
-    return res.status(400).json({ success: false, error: 'Invalid channel. Supported: whatsapp, email, sms' });
+  if (!['whatsapp', 'email', 'sms', 'telegram', 'discord'].includes(channel)) {
+    return res.status(400).json({ success: false, error: 'Invalid channel. Supported: whatsapp, email, sms, telegram, discord' });
   }
+
+  let safeConfigJson = config_json;
+  try {
+    const incomingObj = typeof config_json === 'string' ? JSON.parse(config_json || '{}') : (config_json || {});
+    const existingRow = db.prepare('SELECT config_json FROM channel_settings WHERE organization_id = ? AND channel = ?').get(orgId, channel);
+    let existingObj = {};
+    try { existingObj = JSON.parse(existingRow?.config_json || '{}'); } catch (e) {}
+    // Preserve existing stored secrets if client re-sends masked placeholder values
+    for (const [k, v] of Object.entries(incomingObj)) {
+      if (typeof v === 'string' && v.includes('••••') && existingObj[k]) {
+        incomingObj[k] = existingObj[k];
+      }
+    }
+    safeConfigJson = incomingObj;
+  } catch (e) {}
 
   try {
     db.prepare(`
@@ -297,7 +312,7 @@ router.put('/channels/:channel', (req, res) => {
       provider || 'Default',
       is_enabled ? 1 : 0,
       sender_identity || null,
-      typeof config_json === 'object' ? JSON.stringify(config_json) : config_json,
+      typeof safeConfigJson === 'object' ? JSON.stringify(safeConfigJson) : safeConfigJson,
       now, now
     );
 

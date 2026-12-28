@@ -410,11 +410,11 @@
     `).join("");
 
     const highlights = [
-      "Unified WhatsApp, Email, and SMS inbox in one calm workspace",
-      "Visual conversation flows and instant automated replies",
+      "Now supports WhatsApp, Telegram, Discord, Email, and SMS in one calm inbox",
+      "Instant automated replies with interactive buttons on Telegram and Discord",
       "Built-in AI assistant grounded in your own business information",
+      "Clean business-friendly interface with zero technical clutter",
       "Fresh, private starting state with zero personal data or logins included",
-      "Enhanced privacy, reliability, and multi-brand workspace protection",
     ];
 
     return `

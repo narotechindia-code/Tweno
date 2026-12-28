@@ -4,6 +4,8 @@
 const db = require('../database/db');
 const WhatsAppAdapter = require('./whatsappAdapter');
 const EmailService = require('./emailService');
+const TelegramService = require('./telegramService');
+const DiscordService = require('./discordService');
 const { genId } = require('../utils/id');
 
 class AutomationEngine {
@@ -95,6 +97,34 @@ class AutomationEngine {
               executionLogs.push(`Dispatched Email to ${payload.email}`);
             } catch (sendErr) {
               executionLogs.push(`Email dispatch failed: ${sendErr.message}`);
+            }
+          } else if (act.type === 'send_telegram' && (payload.telegram_chat_id || payload.chat_id)) {
+            const chatId = payload.telegram_chat_id || payload.chat_id;
+            const text = (act.message || 'Update from TWENO')
+              .replace(/\{\{customer_name\}\}/g, payload.customer_name || payload.name || 'Customer')
+              .replace(/\{\{order_id\}\}/g, payload.order_number || payload.id || '')
+              .replace(/\{\{form_title\}\}/g, payload.form_title || 'Form');
+            try {
+              await TelegramService.sendMessage({ orgId, chatId, text });
+              executionLogs.push(`Dispatched Telegram message to ${chatId}`);
+            } catch (sendErr) {
+              executionLogs.push(`Telegram dispatch failed: ${sendErr.message}`);
+            }
+          } else if (act.type === 'send_discord' && (payload.discord_channel_id || payload.discord_user_id)) {
+            const content = (act.message || 'Update from TWENO')
+              .replace(/\{\{customer_name\}\}/g, payload.customer_name || payload.name || 'Customer')
+              .replace(/\{\{order_id\}\}/g, payload.order_number || payload.id || '')
+              .replace(/\{\{form_title\}\}/g, payload.form_title || 'Form');
+            try {
+              await DiscordService.sendMessage({
+                orgId,
+                channelId: payload.discord_channel_id || undefined,
+                userId: payload.discord_user_id || undefined,
+                content
+              });
+              executionLogs.push('Dispatched Discord message');
+            } catch (sendErr) {
+              executionLogs.push(`Discord dispatch failed: ${sendErr.message}`);
             }
           } else if (act.type === 'create_task') {
             const taskId = genId('tsk');

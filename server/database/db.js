@@ -61,6 +61,8 @@ function initSchema() {
       whatsapp_enabled INTEGER DEFAULT 1,
       email_enabled INTEGER DEFAULT 1,
       sms_enabled INTEGER DEFAULT 1,
+      telegram_enabled INTEGER DEFAULT 0,
+      discord_enabled INTEGER DEFAULT 0,
       ai_enabled INTEGER DEFAULT 1,
       developer_api_enabled INTEGER DEFAULT 1,
       media_library_enabled INTEGER DEFAULT 1,
@@ -93,6 +95,8 @@ function initSchema() {
       email_signature TEXT,
       email_footer TEXT,
       sms_sender_id TEXT DEFAULT 'TWENO',
+      telegram_display_name TEXT DEFAULT 'Support Bot',
+      discord_display_name TEXT DEFAULT 'Support Bot',
       show_platform_attribution INTEGER DEFAULT 0,
       updated_at TEXT NOT NULL,
       FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE CASCADE
@@ -152,6 +156,9 @@ function initSchema() {
       last_name TEXT,
       phone TEXT NOT NULL,
       whatsapp_phone TEXT,
+      telegram_chat_id TEXT,
+      discord_user_id TEXT,
+      discord_channel_id TEXT,
       email TEXT,
       company TEXT,
       address TEXT,
@@ -1059,6 +1066,8 @@ function initSchema() {
       whatsapp_enabled: 'INTEGER DEFAULT 1',
       email_enabled: 'INTEGER DEFAULT 1',
       sms_enabled: 'INTEGER DEFAULT 0',
+      telegram_enabled: 'INTEGER DEFAULT 0',
+      discord_enabled: 'INTEGER DEFAULT 0',
       ai_enabled: 'INTEGER DEFAULT 1',
       developer_api_enabled: 'INTEGER DEFAULT 1',
       media_library_enabled: 'INTEGER DEFAULT 1',
@@ -1082,6 +1091,9 @@ function initSchema() {
       first_name: 'TEXT',
       last_name: 'TEXT',
       whatsapp_phone: 'TEXT',
+      telegram_chat_id: 'TEXT',
+      discord_user_id: 'TEXT',
+      discord_channel_id: 'TEXT',
       company: 'TEXT',
       address: 'TEXT',
       city: 'TEXT',
@@ -1309,6 +1321,14 @@ function initSchema() {
     if (!whCols.includes('updated_at')) {
       db.exec('ALTER TABLE webhooks ADD COLUMN updated_at TEXT;');
     }
+
+    const brandCols = db.prepare("PRAGMA table_info(branding_settings)").all().map(c => c.name);
+    if (!brandCols.includes('telegram_display_name')) {
+      db.exec("ALTER TABLE branding_settings ADD COLUMN telegram_display_name TEXT DEFAULT 'Support Bot';");
+    }
+    if (!brandCols.includes('discord_display_name')) {
+      db.exec("ALTER TABLE branding_settings ADD COLUMN discord_display_name TEXT DEFAULT 'Support Bot';");
+    }
   } catch (err) {
     console.error('Column migration error:', err.message);
   }
@@ -1320,6 +1340,8 @@ function initSchema() {
     db.exec("CREATE INDEX IF NOT EXISTS idx_campaign_jobs_campaign ON campaign_jobs (campaign_id, status);");
     db.exec("CREATE INDEX IF NOT EXISTS idx_customers_phone ON customers (phone);");
     db.exec("CREATE INDEX IF NOT EXISTS idx_customers_org ON customers (organization_id, is_archived);");
+    db.exec("CREATE INDEX IF NOT EXISTS idx_customers_tg ON customers (organization_id, telegram_chat_id);");
+    db.exec("CREATE INDEX IF NOT EXISTS idx_customers_dc ON customers (organization_id, discord_user_id);");
 
     // Dynamic Media Table Columns Migration
     const mediaCols = db.prepare("PRAGMA table_info(media)").all().map(c => c.name);

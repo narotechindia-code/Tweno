@@ -68,6 +68,7 @@ function redactSecrets(obj, depth = 0) {
   const sensitiveKeys = [
     'password', 'password_hash', 'passwordHash', 'secret', 'key_secret', 'secret_hash',
     'api_key', 'apiKey', 'access_token', 'accessToken', 'waha_api_key', 'nvidia_api_key',
+    'bot_token', 'telegram_bot_token', 'discord_bot_token', 'telegram_webhook_secret',
     'smtp_pass', 'smtp_password', 'token', 'authorization', 'secret_key', 'cookie',
     'pin', 'otp_code', 'captcha_token', 'refresh_token'
   ];

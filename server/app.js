@@ -45,7 +45,10 @@ const integrationsRoutes = require('./routes/integrations');
 const templatesRoutes = require('./routes/templates');
 const analyticsRoutes = require('./routes/analytics');
 const firmwareRoutes = require('./routes/firmwareRoutes');
+const telegramRoutes = require('./routes/telegram');
+const discordRoutes = require('./routes/discord');
 const SequenceWorker = require('./services/sequenceWorker');
+const DiscordService = require('./services/discordService');
 const urlHelper = require('./services/urlHelper');
 
 const app = express();
@@ -318,7 +321,14 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(express.json({ limit: '50mb' }));
+app.use(express.json({
+  limit: '50mb',
+  verify: (req, res, buf) => {
+    if (req.originalUrl && req.originalUrl.includes('/discord/interactions')) {
+      req.rawBody = buf;
+    }
+  }
+}));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 // Static frontend assets
@@ -358,6 +368,8 @@ app.use('/api/v1/otp', authMiddleware, otpRoutes);
 app.use('/api/v1/broadcasts', authMiddleware, broadcastsRoutes);
 app.use('/api/v1/conversations', authMiddleware, conversationsRoutes);
 app.use('/api/v1/whatsapp', whatsappRoutes);
+app.use('/api/v1/telegram', telegramRoutes);
+app.use('/api/v1/discord', discordRoutes);
 app.use('/api/v1/flows', authMiddleware, flowsRoutes);
 app.use('/api/v1/email/templates', authMiddleware, emailTemplatesRoutes);
 app.use('/api/v1/email', authMiddleware, emailRoutes);
@@ -523,6 +535,7 @@ if (require.main === module) {
     CampaignWorker.start(10000);
     SessionTimeoutWorker.start(15000);
     SequenceWorker.start(30000);
+    DiscordService.startGatewayForConfiguredOrgs();
   });
 }
 

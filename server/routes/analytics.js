@@ -393,11 +393,11 @@ router.get('/popular', (req, res) => {
 router.get('/channels', (req, res) => {
   try {
     const orgId = req.organizationId;
-    const channels = ['whatsapp', 'email', 'sms'];
+    const channels = ['whatsapp', 'email', 'sms', 'telegram', 'discord'];
     const settings = db.prepare(`
       SELECT channel, is_enabled, config_json
       FROM channel_settings
-      WHERE organization_id = ? AND channel IN ('whatsapp', 'whatsapp_meta', 'email', 'sms')
+      WHERE organization_id = ? AND channel IN ('whatsapp', 'whatsapp_meta', 'email', 'sms', 'telegram', 'discord')
     `).all(orgId);
     const settingByChannel = new Map(settings.map(setting => [setting.channel, setting]));
     const parseConfig = raw => {

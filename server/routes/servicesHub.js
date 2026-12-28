@@ -220,6 +220,26 @@ router.get('/status', async (req, res) => {
       status: paySettings.upi_id ? 'ACTIVE' : 'UNCONFIGURED'
     };
 
+    const tgCfg = channelsMap['telegram']?.config || {};
+    const tgToken = tgCfg.bot_token || process.env.TELEGRAM_BOT_TOKEN || '';
+    const telegramStatus = {
+      username: tgCfg.bot_username || channelsMap['telegram']?.sender_identity || 'Not Configured',
+      is_configured: Boolean(tgToken),
+      masked_key: tgToken ? ('••••••••' + tgToken.slice(-4)) : 'Not Set',
+      status: Boolean(tgToken) ? (channelsMap['telegram']?.is_enabled ? 'CONNECTED' : 'PAUSED') : 'UNCONFIGURED'
+    };
+
+    const dcCfg = channelsMap['discord']?.config || {};
+    const dcToken = dcCfg.bot_token || process.env.DISCORD_BOT_TOKEN || '';
+    const dcPubKey = dcCfg.public_key || process.env.DISCORD_PUBLIC_KEY || '';
+    const discordStatus = {
+      bot_name: dcCfg.bot_name || channelsMap['discord']?.sender_identity || 'Not Configured',
+      is_configured: Boolean(dcToken || dcPubKey),
+      gateway_enabled: Boolean(dcCfg.gateway_enabled || process.env.DISCORD_GATEWAY_ENABLED === 'true'),
+      masked_key: dcToken ? ('••••••••' + dcToken.slice(-4)) : 'Not Set',
+      status: Boolean(dcToken || dcPubKey) ? (channelsMap['discord']?.is_enabled ? 'CONNECTED' : 'PAUSED') : 'UNCONFIGURED'
+    };
+
     return res.json({
       success: true,
       services: {
@@ -227,6 +247,8 @@ router.get('/status', async (req, res) => {
         email: emailStatus,
         meta: metaStatus,
         sms: smsStatus,
+        telegram: telegramStatus,
+        discord: discordStatus,
         ai: aiStatus,
         payment: paymentStatus
       }

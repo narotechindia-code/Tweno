@@ -140,7 +140,7 @@ router.get(['/health', '/ping'], (req, res) => {
     status: 'operational',
     platform: 'TWENO',
     year: 2026,
-    channels: ['whatsapp', 'email', 'sms'],
+    channels: ['whatsapp', 'email', 'sms', 'telegram', 'discord'],
     api_version: 'v1'
   });
 });

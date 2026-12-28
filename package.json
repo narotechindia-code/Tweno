@@ -1,6 +1,6 @@
 {
   "name": "tweno",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "TWENO — Production-Grade Multi-Tenant Omnichannel Platform",
   "main": "server/app.js",
   "scripts": {

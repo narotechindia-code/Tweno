@@ -2,6 +2,19 @@
 
 All notable changes to TWENO are documented in this file.
 
+## [1.1.0] — 2026-12-28
+
+### New Channels
+- Added multi-tenant **Telegram** support (`server/services/telegramService.js`, `server/routes/telegram.js`) with outbound text/media/inline buttons, constant-time secret verification, and live incoming messages.
+- Added multi-tenant **Discord** support (`server/services/discordService.js`, `server/routes/discord.js`) with outbound DMs/channel messages/buttons/embeds, native Node.js Ed25519 signature verification over `req.rawBody`, and optional zero-dependency live Gateway WebSocket listener for DMs and support channels.
+- Added `telegram_enabled`, `discord_enabled`, `telegram_display_name`, `discord_display_name`, `telegram_chat_id`, `discord_user_id`, and `discord_channel_id` schema columns and indexes in `server/database/db.js`.
+- Wired Telegram and Discord across `settings.js`, `conversations.js`, `automationEngine.js`, `campaignWorker.js`, `analytics.js`, `publicMarketing.js`, `admin.js`, `auth.js`, `developer.js`, and `servicesHub.js`.
+- Redacted Telegram/Discord bot keys in `securityConfig.js` and preserved masked keys on settings updates.
+
+### Clean Experience & Public Website
+- Updated the public website and Downloads page to showcase all 5 channels (WhatsApp, Telegram, Discord, Email, SMS) with zero technical/developer jargon.
+- Replaced remaining technical terms (`webhooks`, `REST API`) in user-facing HTML (`public/index.html`, `public/marketing/index.html`) with plain business wording.
+
 ## [1.0.0] — 2026-12-28 (Open Source Business Edition)
 
 ### Security & Hardening

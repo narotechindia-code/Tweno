@@ -258,7 +258,7 @@ router.post('/:id/messages', async (req, res) => {
   }
 
   const conv = db.prepare(`
-    SELECT conv.*, c.phone, c.whatsapp_phone, c.email 
+    SELECT conv.*, c.phone, c.whatsapp_phone, c.telegram_chat_id, c.discord_user_id, c.discord_channel_id, c.email 
     FROM conversations conv 
     JOIN customers c ON conv.customer_id = c.id 
     WHERE conv.id = ? AND conv.organization_id = ?
@@ -358,6 +358,56 @@ router.post('/:id/messages', async (req, res) => {
           subject: `Re: ${conv.subject || 'Support Conversation'}`,
           text: rawContent
         });
+        db.prepare("UPDATE messages SET status = 'sent' WHERE id = ? AND organization_id = ?").run(msgId, orgId);
+      } catch (err) {
+        dispatchSuccess = false;
+        dispatchError = err.message;
+        db.prepare("UPDATE messages SET status = 'failed', error_message = ? WHERE id = ? AND organization_id = ?").run(err.message, msgId, orgId);
+      }
+    } else if (conv.channel === 'telegram') {
+      try {
+        const TelegramService = require('../services/telegramService');
+        const urlHelper = require('../services/urlHelper');
+        const chatId = conv.raw_chat_id || conv.telegram_chat_id || targetPhone;
+        if (media_url) {
+          await TelegramService.sendMedia({
+            orgId,
+            chatId,
+            mediaUrl: urlHelper.resolvePublicMediaUrl(media_url, req),
+            mediaType: media_type,
+            caption: rawContent
+          });
+        } else {
+          await TelegramService.sendMessage({ orgId, chatId, text: rawContent });
+        }
+        db.prepare("UPDATE messages SET status = 'sent' WHERE id = ? AND organization_id = ?").run(msgId, orgId);
+      } catch (err) {
+        dispatchSuccess = false;
+        dispatchError = err.message;
+        db.prepare("UPDATE messages SET status = 'failed', error_message = ? WHERE id = ? AND organization_id = ?").run(err.message, msgId, orgId);
+      }
+    } else if (conv.channel === 'discord') {
+      try {
+        const DiscordService = require('../services/discordService');
+        const urlHelper = require('../services/urlHelper');
+        const dcChannelId = conv.raw_chat_id || conv.discord_channel_id || '';
+        const dcUserId = conv.discord_user_id || '';
+        if (media_url) {
+          await DiscordService.sendMedia({
+            orgId,
+            channelId: dcChannelId || undefined,
+            userId: dcUserId || undefined,
+            mediaUrl: urlHelper.resolvePublicMediaUrl(media_url, req),
+            caption: rawContent
+          });
+        } else {
+          await DiscordService.sendMessage({
+            orgId,
+            channelId: dcChannelId || undefined,
+            userId: dcUserId || undefined,
+            content: rawContent
+          });
+        }
         db.prepare("UPDATE messages SET status = 'sent' WHERE id = ? AND organization_id = ?").run(msgId, orgId);
       } catch (err) {
         dispatchSuccess = false;

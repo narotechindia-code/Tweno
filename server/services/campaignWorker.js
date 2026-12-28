@@ -484,6 +484,49 @@ class CampaignWorker {
             message: smsText
           });
           dispatchSuccess = true;
+        } else if (campaign.channel === 'telegram') {
+          const TelegramService = require('./telegramService');
+          const tgTarget = r.telegram_chat_id || targetAddress;
+          if (!tgTarget) throw new Error('Recipient has no linked Telegram chat.');
+          if (campaign.media_url) {
+            const { resolvePublicMediaUrl } = require('./urlHelper');
+            await TelegramService.sendMedia({
+              orgId,
+              chatId: tgTarget,
+              mediaUrl: resolvePublicMediaUrl(campaign.media_url),
+              caption: interpolatedBody
+            });
+          } else {
+            await TelegramService.sendMessage({
+              orgId,
+              chatId: tgTarget,
+              text: interpolatedBody
+            });
+          }
+          dispatchSuccess = true;
+        } else if (campaign.channel === 'discord') {
+          const DiscordService = require('./discordService');
+          const dcChannel = r.discord_channel_id || '';
+          const dcUser = r.discord_user_id || targetAddress;
+          if (!dcChannel && !dcUser) throw new Error('Recipient has no linked Discord contact.');
+          if (campaign.media_url) {
+            const { resolvePublicMediaUrl } = require('./urlHelper');
+            await DiscordService.sendMedia({
+              orgId,
+              channelId: dcChannel || undefined,
+              userId: dcUser || undefined,
+              mediaUrl: resolvePublicMediaUrl(campaign.media_url),
+              caption: interpolatedBody
+            });
+          } else {
+            await DiscordService.sendMessage({
+              orgId,
+              channelId: dcChannel || undefined,
+              userId: dcUser || undefined,
+              content: interpolatedBody
+            });
+          }
+          dispatchSuccess = true;
         }
       } catch (err) {
         dispatchSuccess = false;

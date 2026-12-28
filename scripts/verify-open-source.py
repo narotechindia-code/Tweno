@@ -106,13 +106,38 @@ def verify_security_regressions() -> None:
     check("servicesHub.js restricts routes to Admin/Super Admin", "requireRole(['Super Admin', 'Admin'])" in services_js)
     check("servicesHub.js removes fake 12ms latency fallback", "measuredLatency = '12ms'" not in services_js)
 
+    # Telegram & Discord checks
+    tg_svc = read("server/services/telegramService.js")
+    tg_rt = read("server/routes/telegram.js")
+    dc_svc = read("server/services/discordService.js")
+    dc_rt = read("server/routes/discord.js")
+    sec_cfg = read("server/utils/securityConfig.js")
+    settings_js = read("server/routes/settings.js")
+    conv_js = read("server/routes/conversations.js")
+    auto_js = read("server/services/automationEngine.js")
+    camp_js = read("server/services/campaignWorker.js")
+    analytics_js = read("server/routes/analytics.js")
+
+    check("telegramService uses timingSafeEqual secret verification", "timingSafeEqual" in tg_svc)
+    check("telegram route fails closed when secret unconfigured", "status(503)" in tg_rt and "x-telegram-bot-api-secret-token" in tg_rt)
+    check("discordService implements native Ed25519 verification", "crypto.verify(" in dc_svc and "ED25519_SPKI_PREFIX" in dc_svc)
+    check("discord route verifies rawBody and fails closed", "req.rawBody" in dc_rt and "status(401)" in dc_rt and "status(503)" in dc_rt)
+    check("app.js captures rawBody for Discord interactions", "req.rawBody = buf" in app_js)
+    check("app.js mounts Telegram and Discord routes", "/api/v1/telegram" in app_js and "/api/v1/discord" in app_js)
+    check("securityConfig redacts Telegram & Discord bot tokens", "telegram_bot_token" in sec_cfg and "discord_bot_token" in sec_cfg)
+    check("settings.js supports telegram & discord channels", "'telegram'" in settings_js and "'discord'" in settings_js)
+    check("conversations.js replies via telegram & discord", "conv.channel === 'telegram'" in conv_js and "conv.channel === 'discord'" in conv_js)
+    check("automationEngine supports send_telegram & send_discord", "send_telegram" in auto_js and "send_discord" in auto_js)
+    check("campaignWorker supports telegram & discord", "campaign.channel === 'telegram'" in camp_js and "campaign.channel === 'discord'" in camp_js)
+    check("analytics.js tracks telegram & discord", "'telegram', 'discord'" in analytics_js)
+
 
 def verify_fresh_db_schema() -> None:
     print("\n--- 2. Fresh Open-Source Database Schema Checks ---")
     db_js = read("server/database/db.js")
     for table in ["auth_login_otps", "auth_sessions", "organizations", "users", "media", "knowledge_base", "api_keys"]:
         check(f"db.js creates table '{table}'", f"CREATE TABLE IF NOT EXISTS {table}" in db_js)
-    for col in ["password_hash", "two_factor_enabled", "two_factor_secret", "notification_prefs", "lock_pin_hash", "tags_json", "jwt_secret", "forms_seeded"]:
+    for col in ["password_hash", "two_factor_enabled", "two_factor_secret", "notification_prefs", "lock_pin_hash", "tags_json", "jwt_secret", "forms_seeded", "telegram_enabled", "discord_enabled", "telegram_chat_id", "discord_user_id", "discord_channel_id", "telegram_display_name", "discord_display_name"]:
         check(f"db.js includes column '{col}'", re.search(rf"\b{re.escape(col)}\b", db_js) is not None)
     check("db.js does not force sms_enabled = 1 on restart", "UPDATE organizations SET sms_enabled = 1" not in db_js)
 

@@ -38,7 +38,7 @@ function validateStrongPassword(password) {
 
 // ── GET /api/v1/auth/me ──────────────────────────────────────────────────
 router.get('/me', (req, res) => {
-  const orgs = db.prepare("SELECT id, name, slug, plan, status, whatsapp_enabled, email_enabled, sms_enabled, ai_enabled, developer_api_enabled, media_library_enabled, flow_builder_enabled FROM organizations WHERE status = 'active'").all();
+  const orgs = db.prepare("SELECT id, name, slug, plan, status, whatsapp_enabled, email_enabled, sms_enabled, telegram_enabled, discord_enabled, ai_enabled, developer_api_enabled, media_library_enabled, flow_builder_enabled FROM organizations WHERE status = 'active'").all();
   
   const branding = db.prepare('SELECT * FROM branding_settings WHERE organization_id = ?').get(req.organizationId);
   const appearance = db.prepare('SELECT * FROM appearance_settings WHERE organization_id = ?').get(req.organizationId);
@@ -73,7 +73,7 @@ router.get('/me', (req, res) => {
 });
 
 router.get('/organizations', (req, res) => {
-  const orgs = db.prepare("SELECT id, name, slug, plan, status, whatsapp_enabled, email_enabled, sms_enabled, ai_enabled, developer_api_enabled, media_library_enabled, flow_builder_enabled FROM organizations WHERE status = 'active'").all();
+  const orgs = db.prepare("SELECT id, name, slug, plan, status, whatsapp_enabled, email_enabled, sms_enabled, telegram_enabled, discord_enabled, ai_enabled, developer_api_enabled, media_library_enabled, flow_builder_enabled FROM organizations WHERE status = 'active'").all();
   res.json({ success: true, organizations: orgs, data: orgs });
 });
 

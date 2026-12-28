@@ -73,6 +73,8 @@ router.post('/keys', apiKeyLimiter, (req, res) => {
     if (perm.startsWith('whatsapp.') && org.whatsapp_enabled === 0) continue;
     if (perm.startsWith('email.') && org.email_enabled === 0) continue;
     if (perm.startsWith('sms.') && org.sms_enabled === 0) continue;
+    if (perm.startsWith('telegram.') && org.telegram_enabled === 0) continue;
+    if (perm.startsWith('discord.') && org.discord_enabled === 0) continue;
     finalPermissions.push(perm);
   }
 
@@ -583,6 +585,20 @@ router.get('/docs', (req, res) => {
     );
   }
 
+  if (org.telegram_enabled) {
+    availableScopes.push(
+      { scope: 'telegram.send', category: 'Telegram', description: 'Send outbound Telegram messages, media, and buttons' },
+      { scope: 'telegram.read', category: 'Telegram', description: 'Read Telegram messages and conversation histories' }
+    );
+  }
+
+  if (org.discord_enabled) {
+    availableScopes.push(
+      { scope: 'discord.send', category: 'Discord', description: 'Send outbound Discord DMs and channel messages' },
+      { scope: 'discord.read', category: 'Discord', description: 'Read Discord conversations and ticket messages' }
+    );
+  }
+
   const endpoints = [
     {
       method: 'GET',
@@ -660,6 +676,20 @@ router.get('/docs', (req, res) => {
       scope: 'sms.send',
       summary: 'Send single or transactional SMS',
       body: { to: '9876543210', message: 'Your order is confirmed.' }
+    }] : []),
+    ...(org.telegram_enabled ? [{
+      method: 'POST',
+      path: '/telegram/send',
+      scope: 'telegram.send',
+      summary: 'Send outbound Telegram message, media, or buttons',
+      body: { chat_id: '123456789', text: 'Hello from TWENO!' }
+    }] : []),
+    ...(org.discord_enabled ? [{
+      method: 'POST',
+      path: '/discord/send',
+      scope: 'discord.send',
+      summary: 'Send outbound Discord DM or channel message',
+      body: { user_id: '123456789012345678', text: 'Hello from TWENO!' }
     }] : []),
     {
       method: 'POST',
