@@ -1,0 +1,129 @@
+{
+  "name": "B2B Lead Qualification & Booking",
+  "description": "Capture business requirements, budget, company size, and book automated sales consultations.",
+  "category": "Lead Generation",
+  "trigger_keywords": ["quote", "price", "enterprise", "consultation", "demo", "b2b", "sales", "contact"],
+  "viewport": { "x": 50, "y": 50, "zoom": 1 },
+  "variables": [
+    { "name": "lead_company", "type": "string", "default_value": "", "description": "Company name" },
+    { "name": "lead_budget", "type": "string", "default_value": "", "description": "Budget range" },
+    { "name": "lead_email", "type": "string", "default_value": "", "description": "Business email" }
+  ],
+  "blocks": [
+    {
+      "block_id": "start",
+      "type": "choice",
+      "name": "Enterprise Solutions Greeting",
+      "description": "Introduces corporate offerings and starts qualification",
+      "position_x": 80,
+      "position_y": 140,
+      "config": {
+        "text": "💼 *Welcome to TWENO Solutions!*\n\nTransform your business with customized AI CRM, Cloud Infrastructure, and IT hardware solutions.\n\nReady to get a personalized quote or schedule a demo?",
+        "options": [
+          { "key": "opt_quote", "text": "📊 Request Custom Quote", "action": "flow_step" },
+          { "key": "opt_demo", "text": "📅 Book Live Demo", "action": "flow_step" },
+          { "key": "opt_talk", "text": "📞 Talk to Sales Lead", "action": "flow_step" }
+        ],
+        "footer": "Enterprise AI & Cloud"
+      }
+    },
+    {
+      "block_id": "blk_company",
+      "type": "input",
+      "name": "Company Name Input",
+      "description": "Asks for company name",
+      "position_x": 420,
+      "position_y": 60,
+      "config": {
+        "text": "🏢 *Company Information*\n\nPlease reply with your *Company Name* and industry:",
+        "save_to_variable": "lead_company"
+      }
+    },
+    {
+      "block_id": "blk_budget",
+      "type": "choice",
+      "name": "Budget Range Selector",
+      "description": "Qualifies buyer budget tier",
+      "position_x": 760,
+      "position_y": 60,
+      "config": {
+        "text": "💰 What is your estimated project budget?",
+        "options": [
+          { "key": "b_starter", "text": "₹50K - ₹2 Lakhs", "action": "flow_step" },
+          { "key": "b_growth", "text": "₹2 Lakhs - ₹10 Lakhs", "action": "flow_step" },
+          { "key": "b_enterprise", "text": "₹10 Lakhs+", "action": "flow_step" }
+        ]
+      }
+    },
+    {
+      "block_id": "blk_email",
+      "type": "input",
+      "name": "Email Input",
+      "description": "Captures business email",
+      "position_x": 1100,
+      "position_y": 60,
+      "config": {
+        "text": "✉️ Please share your *Business Email Address* so we can send the customized proposal:",
+        "save_to_variable": "lead_email"
+      }
+    },
+    {
+      "block_id": "blk_lead_success",
+      "type": "message",
+      "name": "Proposal Confirmation",
+      "description": "Confirms proposal generation and next steps",
+      "position_x": 1440,
+      "position_y": 60,
+      "config": {
+        "text": "🎉 *Thank You! Your Request Has Been Prioritized.*\n\n• Company: *{{lead_company}}*\n• Email: *{{lead_email}}*\n\nA Senior Solutions Architect will email your customized proposal and contact you within 2 hours.",
+        "buttons": [
+          { "key": "btn_visit", "text": "Explore Case Studies", "type": "url", "value": "https://example.com" },
+          { "key": "btn_call_sales", "text": "Call Direct", "type": "phone", "value": "0000000000" }
+        ]
+      }
+    },
+    {
+      "block_id": "blk_book_demo",
+      "type": "message",
+      "name": "Book Demo Link",
+      "description": "Provides instant calendar booking link",
+      "position_x": 420,
+      "position_y": 240,
+      "config": {
+        "text": "📅 *Book a 1-on-1 Interactive Demo*\n\nPick a convenient 15-minute slot with our engineering team to see TwenoBot in action.",
+        "buttons": [
+          { "key": "btn_cal", "text": "Open Calendar", "type": "url", "value": "https://example.com/book-demo" },
+          { "key": "btn_menu", "text": "Main Menu", "type": "reply", "value": "start" }
+        ]
+      }
+    },
+    {
+      "block_id": "blk_talk_sales",
+      "type": "message",
+      "name": "Direct Sales Contact",
+      "description": "Instant phone call and WhatsApp direct connection",
+      "position_x": 420,
+      "position_y": 420,
+      "config": {
+        "text": "📞 *Connect Directly with Sales*\n\nOur solutions desk is available Monday–Saturday, 9 AM – 7 PM IST.",
+        "buttons": [
+          { "key": "btn_call", "text": "Call +1-000-000-0000", "type": "phone", "value": "0000000000" },
+          { "key": "btn_wa", "text": "WhatsApp Rep", "type": "whatsapp", "value": "0000000000" },
+          { "key": "btn_menu", "text": "Back to Menu", "type": "reply", "value": "start" }
+        ]
+      }
+    }
+  ],
+  "connections": [
+    { "source_block_id": "start", "source_output": "opt_quote", "target_block_id": "blk_company" },
+    { "source_block_id": "start", "source_output": "opt_demo", "target_block_id": "blk_book_demo" },
+    { "source_block_id": "start", "source_output": "opt_talk", "target_block_id": "blk_talk_sales" },
+    { "source_block_id": "blk_company", "source_output": "default", "target_block_id": "blk_budget" },
+    { "source_block_id": "blk_budget", "source_output": "b_starter", "target_block_id": "blk_email" },
+    { "source_block_id": "blk_budget", "source_output": "b_growth", "target_block_id": "blk_email" },
+    { "source_block_id": "blk_budget", "source_output": "b_enterprise", "target_block_id": "blk_email" },
+    { "source_block_id": "blk_email", "source_output": "default", "target_block_id": "blk_lead_success" },
+    { "source_block_id": "blk_book_demo", "source_output": "btn_menu", "target_block_id": "start" },
+    { "source_block_id": "blk_talk_sales", "source_output": "btn_menu", "target_block_id": "start" }
+  ]
+}

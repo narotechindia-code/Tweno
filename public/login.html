@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — TWENO</title>
+  <meta name="description" content="Secure Two-Factor login for TWENO. Access your WhatsApp automation, customer management, and AI tools." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preload" as="image" href="/assets/logo.png" fetchpriority="high" />
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('tweno_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      --bg-body: #edf2f9;
+      --bg-card: #ffffff;
+      --bg-input: #f8fafc;
+      --border-input: #e2e8f0;
+      --border-focus: #3b82f6;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --text-light: #94a3b8;
+      --error: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 24px;
+      --shadow-card: 0 20px 50px rgba(37, 99, 235, 0.12), 0 4px 20px rgba(0, 0, 0, 0.04);
+      --shadow-btn: 0 6px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* Outer Wrapper Card */
+    .login-container {
+      width: 100%;
+      max-width: 1060px;
+      min-height: 660px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      position: relative;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       LEFT HERO / VECTOR ILLUSTRATION BANNER
+       ───────────────────────────────────────────────────────────── */
+    .banner-side {
+      flex: 1.05;
+      background: linear-gradient(145deg, #4387f6 0%, #2b6bee 45%, #1d4ed8 100%);
+      position: relative;
+      padding: 60px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      color: #ffffff;
+      user-select: none;
+    }
+
+    /* Dot Grid Patterns */
+    .dot-grid {
+      position: absolute;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .dot-grid-top { top: 32px; left: 32px; width: 90px; height: 90px; }
+    .dot-grid-bottom { bottom: 60px; left: 36px; width: 90px; height: 90px; }
+
+    /* Top Dropping Capsule / Pill Vectors */
+    .pill-vector-group {
+      position: absolute;
+      top: -20px;
+      left: 140px;
+      display: flex;
+      gap: 14px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .pill-vector {
+      width: 24px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.05) 100%);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    .pill-1 { height: 110px; }
+    .pill-2 { height: 150px; margin-top: 15px; }
+    .pill-3 { height: 85px; }
+
+    /* Decorative Cross / Plus markers */
+    .cross-marker {
+      position: absolute;
+      font-size: 20px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 900;
+      pointer-events: none;
+    }
+    .cross-1 { bottom: 50px; left: 180px; font-size: 22px; }
+    .cross-2 { top: 45px; right: 120px; font-size: 16px; opacity: 0.3; }
+
+    /* Concentric Rings & Orbit in Top Right */
+    .orbit-top {
+      position: absolute;
+      top: 40px;
+      left: 235px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.6);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orbit-top::after {
+      content: '';
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 16px #ffffff;
+    }
+    .orbit-top-dot {
+      position: absolute;
+      top: -6px;
+      right: -16px;
+      width: 8px;
+      height: 8px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 50%;
+    }
+
+    /* Bottom Left Floating Sphere */
+    .sphere-left {
+      position: absolute;
+      bottom: 120px;
+      left: 45px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #67e8f9 0%, #06b6d4 60%, #0284c7 100%);
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.45), inset 0 2px 4px rgba(255,255,255,0.6);
+      animation: floatSlow 4s ease-in-out infinite alternate;
+    }
+
+    /* Bottom Right 3D Concentric Orbit & Celestial Sphere */
+    .orbital-system {
+      position: absolute;
+      bottom: -110px;
+      right: -100px;
+      width: 360px;
+      height: 360px;
+      pointer-events: none;
+    }
+    .ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 8px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+    }
+    .ring-middle {
+      position: absolute;
+      inset: 32px;
+      border-radius: 50%;
+      border: 7px solid rgba(255, 255, 255, 0.6);
+    }
+    .ring-inner {
+      position: absolute;
+      inset: 68px;
+      border-radius: 50%;
+      border: 6px solid rgba(255, 255, 255, 0.4);
+    }
+    .core-sphere {
+      position: absolute;
+      inset: 104px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #67e8f9 0%, #22d3ee 45%, #0284c7 100%);
+      box-shadow: 0 16px 40px rgba(6, 182, 212, 0.5), inset 0 4px 10px rgba(255,255,255,0.8);
+      animation: pulseCore 5s ease-in-out infinite alternate;
+    }
+    .orbiting-moon {
+      position: absolute;
+      top: 50px;
+      right: 30px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #a5f3fc 0%, #38bdf8 65%, #0284c7 100%);
+      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.5), inset 0 2px 4px rgba(255,255,255,0.8);
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-12px); }
+    }
+    @keyframes pulseCore {
+      0% { transform: scale(0.98); }
+      100% { transform: scale(1.02); }
+    }
+
+    /* Left Banner Content */
+    .banner-content {
+      position: relative;
+      z-index: 10;
+      max-width: 380px;
+    }
+    .banner-title {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .banner-subtitle {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 0.1px;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       RIGHT AUTHENTICATION FORM SIDE
+       ───────────────────────────────────────────────────────────── */
+    .form-side {
+      flex: 1.15;
+      background: #ffffff;
+      padding: 48px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Top-right action bar: Back to Home + Back to Sign In */
+    .top-right-actions {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-top-action {
+      background: none;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      letter-spacing: 0.1px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-top-action:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #3b82f6;
+    }
+    /* Back to sign in is hidden by default, shown only on OTP step */
+    .btn-top-action.btn-back-signin {
+      display: none;
+    }
+    .btn-top-action.btn-back-signin.visible {
+      display: inline-flex;
+    }
+
+    /* Brand Logo Box */
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .logo-badge {
+      width: 80px;
+      height: 80px;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.12), 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      overflow: hidden;
+    }
+    .logo-img {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+    }
+
+    /* Header text */
+    .form-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .form-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1e293b;
+      letter-spacing: -0.3px;
+    }
+    .form-subtitle {
+      font-size: 13.5px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    /* Alert Boxes */
+    .alert-box {
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 12.5px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    .alert-box.show { display: flex; }
+    .alert-box.alert-warning { background: #fffbeb; border: 1px solid #fef3c7; color: #b45309; }
+    .alert-box.alert-error { background: #fef2f2; border: 1px solid #fee2e2; color: #b91c1c; }
+    .alert-box.alert-success { background: #ecfdf5; border: 1px solid #d1fae5; color: #047857; }
+
+    /* Form Groups */
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      color: #3b82f6;
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .form-control {
+      width: 100%;
+      height: 46px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-input);
+      border-radius: 10px;
+      padding: 0 16px 0 44px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+      outline: none;
+    }
+    .form-control:focus {
+      background: #ffffff;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.15);
+    }
+    .form-control::placeholder {
+      color: #94a3b8;
+      font-size: 13.5px;
+    }
+
+    .pw-toggle-btn {
+      position: absolute;
+      right: 14px;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 6px;
+      font-size: 14px;
+      transition: color 0.15s;
+    }
+    .pw-toggle-btn:hover { color: #3b82f6; }
+
+    /* ─────────────────────────────────────────────────────────────
+       CAPTCHA / "I AM NOT A ROBOT" COMPONENT (OPEN-SOURCE / SELF-CONTAINED)
+       ───────────────────────────────────────────────────────────── */
+    .captcha-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      user-select: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .captcha-box:hover {
+      background: #ffffff;
+      border-color: #cbd5e1;
+    }
+    .captcha-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .captcha-checkbox {
+      width: 24px;
+      height: 24px;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .captcha-checkbox.verified {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+    .captcha-checkbox .spinner-mini {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      border-top-color: #3b82f6;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: none;
+    }
+    .captcha-checkbox.loading .spinner-mini { display: block; }
+    .captcha-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .captcha-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+    .captcha-badge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #3b82f6;
+    }
+    .captcha-terms {
+      font-size: 9.5px;
+      color: #94a3b8;
+    }
+
+    /* Remember me & Reset Password row */
+    .form-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748b;
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #3b82f6;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .reset-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #3b82f6;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .reset-link:hover { color: #1d4ed8; }
+
+    /* Login Submit Button */
+    .btn-submit {
+      width: 100%;
+      height: 48px;
+      background: var(--primary-gradient);
+      border: none;
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-submit:hover:not(:disabled) {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
+      ;
+    }
+    .btn-submit:active:not(:disabled) { transform: translateY(0); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .btn-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .btn-submit.loading .btn-spinner { display: block; }
+    .btn-submit.loading .btn-text { display: none; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Divider */
+    .divider-row {
+      display: flex;
+      align-items: center;
+      margin: 20px 0 16px;
+      color: #94a3b8;
+    }
+    .divider-row::before,
+    .divider-row::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
+    .divider-text {
+      padding: 0 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+
+    /* Social Icons Row */
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .social-btn {
+      width: 52px;
+      height: 42px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      color: #334155;
+      font-size: 17px;
+    }
+    .social-btn:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .social-btn.google-btn svg { width: 18px; height: 18px; }
+    .social-btn.fb-btn { color: #1877f2; }
+    .social-btn.apple-btn { color: #0f172a; }
+
+    /* Footer Note */
+    .form-footer {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+    }
+    .form-footer a {
+      color: #3b82f6;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .form-footer a:hover { text-decoration: underline; }
+
+    /* ─────────────────────────────────────────────────────────────
+       STEP 2: OTP VERIFICATION VIEW (SLIDE)
+       ───────────────────────────────────────────────────────────── */
+    #view-step-otp {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .otp-inputs-wrapper {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      margin: 24px 0 20px;
+    }
+    .otp-digit {
+      width: 48px;
+      height: 54px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      font-family: 'Montserrat', monospace;
+      color: #1e293b;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .otp-digit:focus {
+      background: #ffffff;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3.5px rgba(59, 130, 246, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .otp-timer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 22px;
+    }
+    .otp-timer {
+      font-weight: 700;
+      color: #3b82f6;
+      font-family: monospace;
+    }
+    .btn-resend-otp {
+      background: none;
+      border: none;
+      color: #3b82f6;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px;
+      transition: color 0.15s;
+    }
+    .btn-resend-otp:hover:not(:disabled) { color: #1d4ed8; text-decoration: underline; }
+    .btn-resend-otp:disabled { color: #94a3b8; cursor: not-allowed; text-decoration: none; }
+
+    .back-to-step1-btn {
+      display: none; /* legacy — kept for JS compatibility */
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .login-container { flex-direction: column; max-width: 500px; min-height: auto; }
+      .banner-side { padding: 40px 32px 60px; min-height: 240px; }
+      .banner-title { font-size: 30px; }
+      .form-side { padding: 36px 28px; }
+      .orbital-system { display: none; }
+      .otp-digit { width: 42px; height: 48px; font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    
+    <!-- ─────────────────────────────────────────────────────────
+         LEFT SIDE: VECTOR ILLUSTRATION & COMMUNITY BANNER
+         ───────────────────────────────────────────────────────── -->
+    <div class="banner-side">
+      <!-- Top Left Dot Grid Pattern -->
+      <svg class="dot-grid dot-grid-top" viewBox="0 0 100 100" fill="none">
+        <pattern id="dots-top" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="2.5" fill="#ffffff" />
+        </pattern>
+        <rect width="100" height="100" fill="url(#dots-top)" />
+      </svg>
+
+      <!-- Bottom Left Dot Grid Pattern -->
+      <svg class="dot-grid dot-grid-bottom" viewBox="0 0 100 100" fill="none">
+        <pattern id="dots-bottom" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="2.5" fill="#ffffff" />
+        </pattern>
+        <rect width="100" height="100" fill="url(#dots-bottom)" />
+      </svg>
+
+      <!-- Top Dropping Vector Pills -->
+      <div class="pill-vector-group">
+        <div class="pill-vector pill-1"></div>
+        <div class="pill-vector pill-2"></div>
+        <div class="pill-vector pill-3"></div>
+      </div>
+
+      <!-- Concentric Circle Orbit Marker -->
+      <div class="orbit-top">
+        <div class="orbit-top-dot"></div>
+      </div>
+
+      <!-- Floating Cyan Sphere -->
+      <div class="sphere-left"></div>
+
+      <!-- Geometric Cross Markers -->
+      <div class="cross-marker cross-1"><i class="fa fa-xmark"></i></div>
+      <div class="cross-marker cross-2"><i class="fa fa-plus"></i></div>
+
+      <!-- Bottom Right 3D Concentric Orbit & Sphere -->
+      <div class="orbital-system">
+        <div class="ring-outer"></div>
+        <div class="ring-middle"></div>
+        <div class="ring-inner"></div>
+        <div class="core-sphere"></div>
+        <div class="orbiting-moon"></div>
+      </div>
+
+      <!-- Typography -->
+      <div class="banner-content">
+        <h1 class="banner-title">Adventure start here</h1>
+        <p class="banner-subtitle">Create an account to Join Our Community</p>
+      </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────
+         RIGHT SIDE: AUTHENTICATION FORM (STEP 1 & STEP 2)
+         ───────────────────────────────────────────────────────── -->
+    <div class="form-side">
+      <!-- App Brand Logo -->
+      <div class="logo-container">
+        <div class="logo-badge" title="TWENO">
+          <img src="/assets/logo.png" alt="TWENO" class="logo-img" />
+        </div>
+      </div>
+
+      <!-- Top-right Action Bar: Back to Home | Back to Sign In -->
+      <div class="top-right-actions">
+        <a href="/" class="btn-top-action btn-back-home" id="btn-back-home" title="Back to website">
+          <i class="fa fa-house" style="font-size:11px;"></i> Home
+        </a>
+        <button type="button" class="btn-top-action btn-back-signin" id="btn-back-to-step1" title="Back to sign in">
+          <i class="fa fa-arrow-left" style="font-size:11px;"></i> Back to sign in
+        </button>
+      </div>
+
+      <!-- Alerts -->
+      <div class="alert-box alert-warning" id="alert-warning" style="display:none;">
+        <i class="fa fa-circle-info"></i>
+        <span id="alert-warning-text"></span>
+      </div>
+
+      <div class="alert-box alert-error" id="alert-error" style="display:none;">
+        <i class="fa fa-triangle-exclamation"></i>
+        <span id="alert-error-text"></span>
+      </div>
+
+      <div class="alert-box alert-success" id="alert-success" style="display:none;">
+        <i class="fa fa-circle-check"></i>
+        <span id="alert-success-text"></span>
+      </div>
+
+      <!-- =========================================================
+           VIEW 1: CREDENTIALS & CAPTCHA CHECK
+           ========================================================= -->
+      <div id="view-step-credentials">
+        <div class="form-header">
+          <h2 class="form-title">Hello ! Welcome back</h2>
+        </div>
+
+        <form id="form-step1" autocomplete="on">
+          <!-- Email Input -->
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email</label>
+            <div class="input-wrapper">
+              <i class="fa fa-envelope input-icon"></i>
+              <input type="email" id="login-email" class="form-control" placeholder="Enter your email address" autocomplete="email" required autofocus spellcheck="false" />
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="input-wrapper">
+              <i class="fa fa-lock input-icon"></i>
+              <input type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required minlength="4" />
+              <button type="button" class="pw-toggle-btn" id="pw-toggle" tabindex="-1" title="Toggle password visibility">
+                <i class="fa fa-eye" id="pw-toggle-icon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Server-Verified Security Challenge Captcha Box -->
+          <div class="captcha-box" id="captcha-container">
+            <div class="captcha-left" id="captcha-trigger" role="button" tabindex="0" title="Click to verify you are human">
+              <div class="captcha-checkbox" id="captcha-checkbox">
+                <div class="spinner-mini"></div>
+                <i class="fa fa-check" id="captcha-check-icon" style="display: none; font-size: 13px;"></i>
+              </div>
+              <span class="captcha-text" id="captcha-text-label">I'm not a robot</span>
+            </div>
+            <div class="captcha-challenge-row" id="captcha-challenge-row" style="display: none; align-items: center; gap: 8px;">
+              <span class="captcha-q-text" id="captcha-q-text" style="font-weight: 700; color: #1e293b; font-size: 13.5px; font-family: monospace;"></span>
+              <input type="number" id="captcha-ans-input" class="captcha-ans-input" placeholder="?" autocomplete="off" style="width: 52px; height: 32px; text-align: center; border: 1.5px solid #cbd5e1; border-radius: 6px; font-weight: 800; font-size: 14px; color: #1e293b; outline: none; background: #ffffff;" />
+              <button type="button" id="btn-refresh-captcha" title="New question" style="background: none; border: none; color: #64748b; cursor: pointer; font-size: 13px; padding: 4px;"><i class="fa fa-rotate"></i></button>
+            </div>
+          </div>
+
+          <!-- Meta row (Remember & Reset) -->
+          <div class="form-meta-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember-me" checked />
+              Remember me
+            </label>
+            <a href="#" class="reset-link" id="reset-password-link">Reset Password?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-submit" id="btn-login-step1">
+            <div class="btn-spinner"></div>
+            <span class="btn-text">Login</span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="divider-row">
+          <span class="divider-text">or</span>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="social-row">
+          <button type="button" class="social-btn google-btn" title="Sign in with Google" onclick="alert('Google SSO active for enterprise domains')">
+            <svg viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+          </button>
+          <button type="button" class="social-btn fb-btn" title="Sign in with Facebook" onclick="alert('Meta / Facebook SSO active')">
+            <i class="fa-brands fa-facebook-f"></i>
+          </button>
+          <button type="button" class="social-btn apple-btn" title="Sign in with Apple" onclick="alert('Apple ID OAuth active')">
+            <i class="fa-brands fa-apple"></i>
+          </button>
+        </div>
+
+        <div class="form-footer">
+          Don't Have an account? <a href="#" id="create-account-link">Create Account</a>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           VIEW 2: TWO-FACTOR 6-DIGIT EMAIL OTP SCREEN
+           ========================================================= -->
+      <div id="view-step-otp">
+        <div class="form-header" style="text-align: left; margin-bottom: 16px;">
+          <h2 class="form-title">Enter Verification Code</h2>
+          <p class="form-subtitle">We have dispatched a 6-digit one-time code to <strong id="otp-target-email-display" style="color: #1e293b;">v***h@example.com</strong></p>
+        </div>
+
+        <form id="form-step2-otp">
+          <!-- 6-Digit PIN input boxes -->
+          <div class="otp-inputs-wrapper" id="otp-digit-inputs">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="0" autofocus />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="1" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="2" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="3" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="4" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-index="5" />
+          </div>
+
+          <!-- Timer and Resend row -->
+          <div class="otp-timer-row">
+            <span><i class="fa fa-clock"></i> Expires in <span class="otp-timer" id="otp-timer-display">10:00</span></span>
+            <button type="button" class="btn-resend-otp" id="btn-resend-otp" disabled>Resend Code (60s)</button>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btn-verify-otp">
+            <div class="btn-spinner"></div>
+            <span class="btn-text"><i class="fa fa-shield-halved"></i> Verify & Sign In</span>
+          </button>
+        </form>
+
+        <div class="form-footer" style="margin-top: 24px;">
+          Didn't receive email? Check spam folder or <a href="#" id="btn-switch-account">switch account</a>.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- External scripts -->
+  <script src="/scripts/login-auth.js?v=mtcuz7fu"></script>
+</body>
+</html>
+

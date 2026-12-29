@@ -1,0 +1,73 @@
+# Environment variables & secrets
+.env
+*.env
+.env.*
+!.env.example
+
+# SQLite Databases & Storage Data
+data/*
+!data/media/
+data/media/*
+!data/media/.gitkeep
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.log
+*.log.*
+*.err
+
+# WhatsApp Sessions & Credentials (CRITICAL: DO NOT COMMIT)
+sessions/
+.sessions/
+**/sessions/*
+
+# Activepieces Runtime Storage & Encryption Keys
+activepieces_data/
+.activepieces/
+**/activepieces_data/*
+
+# User Uploads & Media Storage
+uploads/
+public/uploads/*
+!public/uploads/.gitkeep
+scratch/
+scans/
+.cloudflared/
+
+# Backups, Releases & Archives
+backups/
+release/
+*.zip
+*.tar.gz
+*.tgz
+*.bak
+
+# Local Machine Diagnostics & Internal Audit Logs
+SYSTEM_DIAGNOSTICS.md
+SECURITY_AUDIT.md
+PROJECT_STATUS.md
+References/
+
+# Node & OS artifacts
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# SSL Certificates & Private Keys
+*.pem
+*.key
+*.crt
+
+# IDE & Editor folders
+.vscode/
+.idea/
+*.swp
+*.swo

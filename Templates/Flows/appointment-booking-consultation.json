@@ -1,0 +1,65 @@
+{
+  "name": "Service Appointment & Consultation Scheduler",
+  "description": "Book client appointments, technical consultation sessions, and meeting confirmations.",
+  "category": "Bookings & Services",
+  "trigger_keywords": ["book", "appointment", "schedule", "meeting", "reserve", "slot", "call"],
+  "viewport": { "x": 50, "y": 50, "zoom": 1 },
+  "variables": [
+    { "name": "service_type", "type": "string", "default_value": "IT Consultation", "description": "Type of service requested" },
+    { "name": "preferred_time", "type": "string", "default_value": "", "description": "Client preferred date and time" }
+  ],
+  "blocks": [
+    {
+      "block_id": "start",
+      "type": "choice",
+      "name": "Appointment Service Selector",
+      "description": "Select consultation type",
+      "position_x": 80,
+      "position_y": 140,
+      "config": {
+        "text": "🗓️ *Welcome to the TwenoBot Consultation Booking Assistant*\n\nWhich service appointment would you like to schedule?",
+        "options": [
+          { "key": "srv_ai", "text": "🤖 AI & CRM Implementation", "action": "flow_step" },
+          { "key": "srv_hw", "text": "🖥️ Hardware Architecture", "action": "flow_step" },
+          { "key": "srv_quick", "text": "⚡ 15-Min Quick Call", "action": "flow_step" }
+        ],
+        "footer": "Consultation Desk"
+      }
+    },
+    {
+      "block_id": "blk_pick_time",
+      "type": "input",
+      "name": "Preferred Date & Time",
+      "description": "Prompt for date/time preference",
+      "position_x": 420,
+      "position_y": 140,
+      "config": {
+        "text": "📅 *Preferred Slot*\n\nPlease reply with your preferred *Date & Time* (e.g. `Tomorrow at 3 PM` or `Monday 11 AM`):",
+        "save_to_variable": "preferred_time"
+      }
+    },
+    {
+      "block_id": "blk_confirm",
+      "type": "message",
+      "name": "Booking Confirmed",
+      "description": "Confirmation with calendar invite and direct call options",
+      "position_x": 760,
+      "position_y": 140,
+      "config": {
+        "text": "✅ *Appointment Request Registered!*\n\n• Requested Slot: *{{preferred_time}}*\n• Service: *{{service_type}}*\n\nA calendar invite and Google Meet link will be sent to you shortly.",
+        "buttons": [
+          { "key": "btn_add_cal", "text": "Add to Calendar", "type": "url", "value": "https://example.com/calendar" },
+          { "key": "btn_call_direct", "text": "Call Desk Now", "type": "phone", "value": "0000000000" },
+          { "key": "btn_menu", "text": "Main Menu", "type": "reply", "value": "start" }
+        ]
+      }
+    }
+  ],
+  "connections": [
+    { "source_block_id": "start", "source_output": "srv_ai", "target_block_id": "blk_pick_time" },
+    { "source_block_id": "start", "source_output": "srv_hw", "target_block_id": "blk_pick_time" },
+    { "source_block_id": "start", "source_output": "srv_quick", "target_block_id": "blk_pick_time" },
+    { "source_block_id": "blk_pick_time", "source_output": "default", "target_block_id": "blk_confirm" },
+    { "source_block_id": "blk_confirm", "source_output": "btn_menu", "target_block_id": "start" }
+  ]
+}

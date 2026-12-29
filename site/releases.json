@@ -1,0 +1,42 @@
+[
+  {
+    "tag_name": "v1.0.0",
+    "name": "TWENO v1.0.0 \u2014 Open Source Business Edition",
+    "published_at": "2026-12-29T02:35:37Z",
+    "prerelease": false,
+    "draft": false,
+    "files_count": 176,
+    "uncompressed_bytes": 8976066,
+    "leaks_detected": 0,
+    "assets": [
+      {
+        "name": "tweno-v1.0.0-opensource.zip",
+        "size": 6277136,
+        "sha256": "eababcd16a24dd2d79a2b5e24984d165b42659827c91ad5e8d2c6227031da1cb",
+        "kind": "zip",
+        "local_url": "../release/tweno-v1.0.0-opensource.zip"
+      },
+      {
+        "name": "tweno-v1.0.0-opensource.tar.gz",
+        "size": 6188955,
+        "sha256": "72efc158d1d7bbb4901d604f9588eae3f9416e1cde2538e5e125d80a549b656c",
+        "kind": "tar.gz",
+        "local_url": "../release/tweno-v1.0.0-opensource.tar.gz"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "size": 193,
+        "sha256": "ba9e4dc0fff23b813cb806e42f9a2fd493291280d6d63db326e98654653e0e48",
+        "kind": "checksums",
+        "local_url": "../release/SHA256SUMS.txt"
+      }
+    ],
+    "highlights": [
+      "Closed auth/captcha bypass headers, hashed OTPs with CSPRNG & timing-safe verification",
+      "Fixed cross-tenant SQL injection in AI query endpoint & bulk tag injection in customers",
+      "Added missing auth_login_otps, auth_sessions tables and user/media columns for fresh DBs",
+      "Hardened CORS, SSRF redirect validation, upload allowlists, and fail-closed webhook secrets",
+      "Stripped all .env secrets, databases, tunnel configs, and personal identifiers"
+    ]
+  }
+]

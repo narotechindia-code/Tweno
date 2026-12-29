@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-site-title">TWENO — Omnichannel SaaS Platform</title>
+  <meta name="description" content="Production-Grade Multi-Tenant Omnichannel Platform combining WhatsApp, Email, SMS, Orders, Customer 360, Media Library, and AI Automations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" id="page-favicon" href="/assets/logo.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+
+  <!-- Font Awesome 6 Pro / Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="/styles/main.css?v=mtcuz7fu">
+  <link rel="stylesheet" href="/styles/shell.css?v=mtcuz7fu">
+  <link rel="stylesheet" href="/styles/components.css?v=mtcuz7fu">
+  <link rel="stylesheet" href="/styles/modals.css?v=mtcuz7fu">
+  <link rel="stylesheet" href="/styles/toasts.css?v=mtcuz7fu">
+  <link rel="stylesheet" href="/styles/tables.css?v=mtcuz7fu">
+  <link rel="stylesheet" href="/styles/views.css?v=mtcuz7fu">
+  <link rel="stylesheet" href="/styles/flows.css?v=mtcuz7fu">
+  <link rel="stylesheet" href="/styles/editor.css?v=mtcuz7fu">
+  <link rel="stylesheet" href="/styles/media.css?v=mtcuz7fu">
+  <link rel="stylesheet" href="/styles/wizard.css?v=mtcuz7fu">
+  <link rel="stylesheet" href="/styles/loader.css?v=mtcuz7fu">
+  <link rel="preload" as="image" href="/assets/logo.png" fetchpriority="high">
+  <script>
+    /* Immediate theme application before DOM paint to prevent theme flashes */
+    (function() {
+      try {
+        var theme = localStorage.getItem('tweno_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="fullscreen-penguin-loader" class="penguin-loader-overlay active">
+    <!-- Ambient Cyber Grid & Floating Sparkles -->
+    <div class="hex-loader-background">
+      <div class="hex-loader-grid"></div>
+      <div class="hex-ambient-glow"></div>
+    </div>
+
+    <div class="hex-particles-track">
+      <span class="hex-particle hp1"></span>
+      <span class="hex-particle hp2"></span>
+      <span class="hex-particle hp3"></span>
+      <span class="hex-particle hp4"></span>
+      <span class="hex-particle hp5"></span>
+      <span class="hex-particle hp6"></span>
+      <span class="hex-particle hp7"></span>
+    </div>
+
+    <!-- Center Hero Stage -->
+    <div class="hex-loader-center-stage">
+      <!-- Hexagon Frame & Walking Mascot -->
+      <div class="hex-frame-container">
+        <!-- Hexagonal Edge Loading Border SVG -->
+        <svg class="hex-svg-overlay" viewBox="0 0 260 280">
+          <defs>
+            <linearGradient id="hexGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2563eb"/>
+              <stop offset="50%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+            <linearGradient id="hexGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="50%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#34d399"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Base Inactive Hexagon Track -->
+          <path class="hex-path-track" d="M 130,20 L 240,80 L 240,200 L 130,260 L 20,200 L 20,80 Z"/>
+
+          <!-- Active Border-Fill Progress Hexagon -->
+          <path id="hex-progress-stroke" class="hex-path-progress" d="M 130,20 L 240,80 L 240,200 L 130,260 L 20,200 L 20,80 Z" style="stroke-dashoffset: 704;"/>
+
+          <!-- 6 Corner Nodes that illuminate dynamically -->
+          <circle id="hex-node-1" class="hex-corner-node active" cx="130" cy="20"/>
+          <circle id="hex-node-2" class="hex-corner-node" cx="240" cy="80"/>
+          <circle id="hex-node-3" class="hex-corner-node" cx="240" cy="200"/>
+          <circle id="hex-node-4" class="hex-corner-node" cx="130" cy="260"/>
+          <circle id="hex-node-5" class="hex-corner-node" cx="20" cy="200"/>
+          <circle id="hex-node-6" class="hex-corner-node" cx="20" cy="80"/>
+        </svg>
+
+        <!-- Inner Badge with Walking Official Brand Logo Mascot -->
+        <div class="hex-inner-badge">
+          <div class="hex-mascot-wrapper">
+            <img src="/assets/logo.png" alt="TWENO Mascot" class="hex-logo-img" decoding="sync" fetchpriority="high" />
+          </div>
+        </div>
+
+        <!-- Stepping Walking Feet -->
+        <div class="hex-walking-feet">
+          <div class="hex-foot left"></div>
+          <div class="hex-foot right"></div>
+        </div>
+
+        <!-- Ground Shadow -->
+        <div class="hex-walking-shadow"></div>
+      </div>
+
+      <!-- Metadata, Percentage Counter & Dynamic Status -->
+      <div class="hex-loader-meta">
+        <div class="hex-percentage-pill">
+          <i class="fa fa-bolt-lightning"></i>
+          <span id="penguin-loader-pct">5%</span>
+        </div>
+
+        <h2 class="hex-loader-title">TWENO</h2>
+        <div class="hex-loader-status" id="penguin-loader-msg">
+          <i class="fa fa-circle-notch fa-spin"></i> Initializing core engine...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- 1. PRIMARY SLIM ICON RAIL (#sidebar) -->
+    <aside id="sidebar" class="primary-rail" aria-label="Global Navigation">
+      <div class="rail-header">
+        <a href="/home" class="rail-brand" data-path="/home" title="TWENO">
+          <div class="rail-brand-badge" id="app-brand-badge">
+            <img src="/assets/logo.png" alt="TWENO" class="rail-logo-img" />
+          </div>
+        </a>
+      </div>
+
+      <nav class="rail-nav" id="rail-nav">
+        <!-- 1. Home / Overview -->
+        <a class="rail-item active" data-path="/home" id="rail-home" title="Command Center">
+          <div class="rail-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          </div>
+          <span class="rail-label">Home</span>
+        </a>
+
+        <!-- 2. Campaigns / Broadcast Studio -->
+        <a class="rail-item" data-path="/campaigns" id="rail-campaigns" title="Campaign Studio & Broadcasts">
+          <div class="rail-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          </div>
+          <span class="rail-label">Campaigns</span>
+        </a>
+
+        <!-- 3. Unified Team Inbox -->
+        <a class="rail-item" data-path="/inbox" id="rail-inbox" title="Unified Team Inbox">
+          <div class="rail-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+            <span class="rail-badge-dot" id="rail-inbox-badge" style="display: none;"></span>
+          </div>
+          <span class="rail-label">Team Inbox</span>
+        </a>
+
+        <!-- 4. Contacts 360 & Segments -->
+        <a class="rail-item" data-path="/customers" id="rail-customers" title="Contacts 360 & Segments">
+          <div class="rail-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <span class="rail-label">Contacts</span>
+        </a>
+
+        <!-- 5. KnowBot AI Agent -->
+        <a class="rail-item" data-path="/ai" id="rail-ai" title="KnowBot AI Knowledge Agent">
+          <div class="rail-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path><path d="M4 11a8 8 0 0 1 16 0v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7z"></path><circle cx="9" cy="14" r="1.5"></circle><circle cx="15" cy="14" r="1.5"></circle></svg>
+          </div>
+          <span class="rail-label">KnowBot</span>
+        </a>
+
+        <!-- 6. Automations & Conversation Flows -->
+        <a class="rail-item" data-path="/automations" id="rail-automations" title="Automations & Visual Flows">
+          <div class="rail-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </div>
+          <span class="rail-label">Automations</span>
+        </a>
+
+        <!-- 7. Commerce & E-Commerce Orders -->
+        <a class="rail-item" data-path="/orders" id="rail-orders" title="Commerce & Orders">
+          <div class="rail-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          </div>
+          <span class="rail-label">Commerce</span>
+        </a>
+
+        <!-- 8. Analytics & Performance -->
+        <a class="rail-item" data-path="/analytics" id="rail-analytics" title="Analytics & Insights">
+          <div class="rail-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          </div>
+          <span class="rail-label">Analytics</span>
+        </a>
+
+        <!-- 9. Connectors, Webhooks & API -->
+        <a class="rail-item" data-path="/developer" id="rail-connectors" title="Connectors, Webhooks & API">
+          <div class="rail-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <span class="rail-label">Connectors</span>
+        </a>
+
+        <!-- 10. System Settings & Channels -->
+        <a class="rail-item" data-path="/settings" id="rail-settings" title="System Settings & Channels">
+          <div class="rail-icon-box">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </div>
+          <span class="rail-label">Settings</span>
+        </a>
+      </nav>
+
+      <div class="rail-footer" id="rail-footer">
+        <!-- Live Date & Time Display -->
+        <div class="rail-live-time" id="rail-live-time" title="Current Local Time">
+          <span class="rail-time-clock" id="rail-clock-time">--:--</span>
+          <span class="rail-time-date" id="rail-clock-date">-- ---</span>
+        </div>
+
+        <div class="rail-footer-actions">
+          <!-- Lock Screen Button -->
+          <button type="button" class="rail-footer-btn danger-btn" id="rail-lock-btn" title="Lock Screen (6-Digit PIN)" onclick="window.router.lockScreen()">
+            <i class="fa fa-lock"></i>
+          </button>
+
+          <!-- Theme Toggle Button -->
+          <button type="button" class="rail-footer-btn" id="rail-theme-btn" title="Toggle Dark / Light Mode" onclick="window.router.toggleTheme()">
+            <i class="fa fa-moon" id="rail-theme-icon"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. CONTEXTUAL SUB-SIDEBAR DRAWER (#sub-sidebar) -->
+    <aside id="sub-sidebar" class="sub-sidebar" aria-label="Section Sub-Navigation">
+      <div class="subsidebar-header">
+        <div class="subsidebar-title" id="subsidebar-title">Campaigns</div>
+      </div>
+
+      <!-- Action Button Container -->
+      <div class="subsidebar-action-container" id="subsidebar-action-container">
+        <button type="button" class="btn btn-brand-action w-100" id="subsidebar-primary-btn">
+          <i class="fa fa-plus"></i> <span id="subsidebar-primary-btn-label">Create New Campaign</span>
+        </button>
+      </div>
+
+      <!-- Dynamic navigation items for current section -->
+      <div class="subsidebar-nav-body" id="subsidebar-nav-body"></div>
+
+      <!-- Subsidebar bottom collapse indicator -->
+      <div class="subsidebar-footer">
+        <button type="button" class="btn-collapse-subsidebar" id="btn-collapse-subsidebar" title="Collapse Sub-Sidebar">
+          <i class="fa fa-arrow-left-to-line" id="collapse-icon"></i> <span>Collapse</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Topbar Header (Enterprise Style Option 5) -->
+      <header id="topbar">
+        <!-- Slim Blue Vertical Accent -->
+        <div class="topbar-blue-accent" aria-hidden="true"></div>
+
+        <div class="topbar-left">
+          <!-- TWENO Logo Brand Mark (Direct on header background) -->
+          <a href="/home" class="topbar-brand" onclick="event.preventDefault(); window.router.navigate('/home')" title="TWENO - Omnichannel Platform">
+            <img src="/assets/logo.png" alt="TWENO" class="topbar-logo-img" id="topbar-brand-logo" />
+          </a>
+
+          <div class="topbar-title-group">
+            <h1 class="topbar-page-title" id="topbar-page-title">Command Center</h1>
+            <nav class="topbar-breadcrumbs" id="topbar-breadcrumbs" aria-label="Breadcrumb Navigation"></nav>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Global Search Box -->
+          <div class="topbar-search-container" id="topbar-search-wrapper" style="position: relative;">
+            <div class="topbar-search-box" id="topbar-search-box">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" style="color: var(--text-muted); flex-shrink: 0; width: 14px; height: 14px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="global-search-input" class="topbar-search-input" placeholder="Search customers, actions, workflows..." autocomplete="off" />
+              <span class="kbd-shortcut" id="global-search-kbd" title="Press Ctrl+K to search">Ctrl+K</span>
+            </div>
+
+            <!-- Instant Search Dropdown Popover -->
+            <div id="topbar-search-popover" class="topbar-search-popover" style="display: none; position: absolute; top: calc(100% + 6px); right: 0; width: 440px; max-height: 440px; background: var(--bg-surface); border: 1px solid var(--border-strong, var(--border-subtle)); border-radius: var(--radius-md, 8px); box-shadow: 0 12px 32px rgba(0,0,0,0.18); overflow: hidden; z-index: 1000; flex-direction: column;">
+              <!-- Quick Filter Chips -->
+              <div id="search-filter-chips" style="padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-surface-subtle); display: flex; gap: 6px; overflow-x: auto;">
+                <span class="search-chip active" data-filter="all" style="font-size: 11px; padding: 2px 8px; border-radius: 12px; background: var(--brand-primary, #2563eb); color: #fff; cursor: pointer; font-weight: 600;">All</span>
+                <span class="search-chip" data-filter="pages" style="font-size: 11px; padding: 2px 8px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); cursor: pointer;">Pages</span>
+                <span class="search-chip" data-filter="actions" style="font-size: 11px; padding: 2px 8px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); cursor: pointer;">Actions</span>
+                <span class="search-chip" data-filter="customers" style="font-size: 11px; padding: 2px 8px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); cursor: pointer;">Customers</span>
+                <span class="search-chip" data-filter="orders" style="font-size: 11px; padding: 2px 8px; border-radius: 12px; background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-secondary); cursor: pointer;">Orders</span>
+              </div>
+
+              <!-- Results / Suggestions List -->
+              <div id="topbar-search-results" style="max-height: 300px; overflow-y: auto; padding: 6px;"></div>
+
+              <!-- Footer with keyboard shortcuts -->
+              <div style="padding: 6px 12px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface-subtle); display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--text-muted);">
+                <span><kbd class="kbd-shortcut" style="font-size: 9.5px;">↑↓</kbd> Navigate</span>
+                <span><kbd class="kbd-shortcut" style="font-size: 9.5px;">Enter</kbd> Select</span>
+                <span><kbd class="kbd-shortcut" style="font-size: 9.5px;">ESC</kbd> Close</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Topbar Organization Switcher Dropdown -->
+          <button type="button" class="topbar-btn topbar-org-btn" id="topbar-org-switcher" title="Switch Organization">
+            <div class="org-dot" style="width: 7px; height: 7px; border-radius: 50%; background-color: var(--color-success, #10b981); flex-shrink: 0;"></div>
+            <span id="topbar-org-name" class="topbar-org-label">Primary Organization</span>
+            <svg class="icon icon-xs" viewBox="0 0 24 24" style="width: 11px; height: 11px; color: var(--text-muted);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+
+          <!-- Notifications Button (Clean Bell Icon only) -->
+          <button type="button" class="topbar-btn topbar-notif-btn" id="notifications-btn" title="System Notifications">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" style="width: 15px; height: 15px;"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="topbar-notif-badge" id="topbar-notif-badge" style="display: none;">0</span>
+          </button>
+          
+          <!-- User Profile & Organization Badge -->
+          <div class="user-profile-badge" id="user-profile-btn" title="User Profile & Settings">
+            <div class="user-avatar" id="user-avatar-display">V</div>
+            <div class="user-info-text">
+              <div class="user-name" id="user-name-display">Loading...</div>
+              <div class="user-role" id="user-role-display">—</div>
+            </div>
+            <svg class="icon icon-xs" viewBox="0 0 24 24" style="width: 11px; height: 11px; color: var(--text-muted); margin-left: 2px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content Outlet -->
+      <main id="main-content" role="main"></main>
+
+      <!-- Global Full-Screen Content Space Modal Root (docked after sidebar & sub-sidebar) -->
+      <div id="modal-root"></div>
+    </div>
+  </div>
+
+  <!-- Global Full-Screen Glassmorphic Lock Screen Root -->
+  <div id="lockscreen-root"></div>
+
+  <!-- Global Floating Toast Notification Root -->
+  <div id="toast-root"></div>
+
+  <!-- Command Palette Root -->
+  <div id="command-palette"></div>
+
+  <!-- Core Scripts -->
+  <script src="/scripts/services/api.js?v=mtcuz7fu"></script>
+  <script src="/scripts/components/toast.js?v=mtcuz7fu"></script>
+  <script src="/scripts/components/loader.js?v=mtcuz7fu"></script>
+  <script src="/scripts/components/modal.js?v=mtcuz7fu"></script>
+  <script src="/scripts/components/commandPalette.js?v=mtcuz7fu"></script>
+  <script src="/scripts/components/flowCanvas.js?v=mtcuz7fu"></script>
+  <script src="/scripts/components/richEditor.js?v=mtcuz7fu"></script>
+  <script src="/scripts/components/mediaLibrary.js?v=mtcuz7fu"></script>
+  <script src="/scripts/components/clientWizard.js?v=mtcuz7fu"></script>
+  <script src="/scripts/components/draftManager.js?v=mtcuz7fu"></script>
+  <script src="/scripts/app.js?v=mtcuz7fu"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{
+  "name": "Customer Support & Ticketing Hub",
+  "description": "Automated technical support, issue troubleshooting, warranty verification, and live human escalation.",
+  "category": "Customer Support",
+  "trigger_keywords": ["help", "support", "ticket", "issue", "problem", "broken", "complaint", "agent"],
+  "viewport": { "x": 50, "y": 50, "zoom": 1 },
+  "variables": [
+    { "name": "issue_category", "type": "string", "default_value": "general", "description": "Type of support needed" },
+    { "name": "issue_description", "type": "string", "default_value": "", "description": "Customer problem statement" }
+  ],
+  "blocks": [
+    {
+      "block_id": "start",
+      "type": "choice",
+      "name": "Support Welcome Center",
+      "description": "Categorizes support tickets instantly",
+      "position_x": 80,
+      "position_y": 140,
+      "config": {
+        "text": "👋 *TwenoBot Helpdesk & Support*\n\nHow can our support team assist you today?",
+        "options": [
+          { "key": "opt_tech", "text": "🛠️ Technical Troubleshooting", "action": "flow_step" },
+          { "key": "opt_warranty", "text": "🛡️ Warranty & Replacement", "action": "flow_step" },
+          { "key": "opt_human", "text": "👨‍💼 Speak to Live Agent", "action": "flow_step" }
+        ],
+        "footer": "24/7 AI-Assisted Helpdesk"
+      }
+    },
+    {
+      "block_id": "blk_tech",
+      "type": "input",
+      "name": "Issue Description Prompt",
+      "description": "Asks user for details on what is happening",
+      "position_x": 420,
+      "position_y": 60,
+      "config": {
+        "text": "🛠️ *Technical Assistance*\n\nPlease describe the issue you are experiencing in detail:",
+        "save_to_variable": "issue_description"
+      }
+    },
+    {
+      "block_id": "blk_tech_resolve",
+      "type": "message",
+      "name": "Troubleshooting & Ticket Created",
+      "description": "Provides instant AI troubleshooting guide and logs ticket",
+      "position_x": 760,
+      "position_y": 60,
+      "config": {
+        "text": "✅ *Support Ticket Created Successfully*\n\n• Your issue details have been logged.\n• Our AI engineer and technical team are analyzing your query.\n\n📄 *Quick Tips:*\n1. Ensure device drivers are updated to the latest version.\n2. Power-cycle the system and check cable connections.\n\nA technician will review and reply directly in this chat!",
+        "buttons": [
+          { "key": "btn_menu", "text": "Main Menu", "type": "reply", "value": "start" },
+          { "key": "btn_human", "text": "Escalate to Human", "type": "reply", "value": "opt_human" }
+        ]
+      }
+    },
+    {
+      "block_id": "blk_warranty",
+      "type": "message",
+      "name": "Warranty Policy Info",
+      "description": "Warranty terms, claim process, and service centers",
+      "position_x": 420,
+      "position_y": 240,
+      "config": {
+        "text": "🛡️ *Warranty & Return Policy*\n\n• *3 Years Full Manufacturer Warranty* on all hardware.\n• *7 Days No-Questions Replacement* for DOA / damaged goods.\n• Free doorstep pickup for RMA claims.\n\nTo file a warranty claim, visit our portal or contact our helpline.",
+        "buttons": [
+          { "key": "btn_claim", "text": "File RMA Claim", "type": "url", "value": "https://example.com/warranty" },
+          { "key": "btn_call", "text": "Call Warranty Desk", "type": "phone", "value": "0000000000" },
+          { "key": "btn_menu", "text": "Back to Menu", "type": "reply", "value": "start" }
+        ]
+      }
+    },
+    {
+      "block_id": "blk_human_handoff",
+      "type": "human_handoff",
+      "name": "Live Support Handoff",
+      "description": "Escalates ticket to CRM Unified Inbox for live staff",
+      "position_x": 420,
+      "position_y": 420,
+      "config": {
+        "text": "👨‍💼 *Connecting to Live Support Agent...*\n\nA customer support executive has been notified and will respond to this chat in a few moments. Thank you for your patience!",
+        "footer": "TwenoBot Live Escalation"
+      }
+    }
+  ],
+  "connections": [
+    { "source_block_id": "start", "source_output": "opt_tech", "target_block_id": "blk_tech" },
+    { "source_block_id": "start", "source_output": "opt_warranty", "target_block_id": "blk_warranty" },
+    { "source_block_id": "start", "source_output": "opt_human", "target_block_id": "blk_human_handoff" },
+    { "source_block_id": "blk_tech", "source_output": "default", "target_block_id": "blk_tech_resolve" },
+    { "source_block_id": "blk_tech_resolve", "source_output": "btn_menu", "target_block_id": "start" },
+    { "source_block_id": "blk_tech_resolve", "source_output": "btn_human", "target_block_id": "blk_human_handoff" },
+    { "source_block_id": "blk_warranty", "source_output": "btn_menu", "target_block_id": "start" }
+  ]
+}

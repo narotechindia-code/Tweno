@@ -1,0 +1,77 @@
+{
+  "name": "Customer Satisfaction & Feedback Survey",
+  "description": "Collect post-purchase CSAT ratings, NPS scores, and detailed customer reviews.",
+  "category": "Surveys & CSAT",
+  "trigger_keywords": ["feedback", "review", "rate", "rating", "survey", "csat", "experience"],
+  "viewport": { "x": 50, "y": 50, "zoom": 1 },
+  "variables": [
+    { "name": "rating_score", "type": "string", "default_value": "5", "description": "Customer score 1-5" },
+    { "name": "feedback_text", "type": "string", "default_value": "", "description": "Written review" }
+  ],
+  "blocks": [
+    {
+      "block_id": "start",
+      "type": "choice",
+      "name": "CSAT Rating Question",
+      "description": "5-Star rating question",
+      "position_x": 80,
+      "position_y": 140,
+      "config": {
+        "text": "🌟 *How was your experience with TwenoBot today?*\n\nYour feedback helps us continuously improve our service.",
+        "options": [
+          { "key": "rate_5", "text": "⭐⭐⭐⭐⭐ Excellent", "action": "flow_step" },
+          { "key": "rate_3", "text": "⭐⭐⭐ Good", "action": "flow_step" },
+          { "key": "rate_1", "text": "⭐ Needs Improvement", "action": "flow_step" }
+        ],
+        "footer": "Customer Feedback"
+      }
+    },
+    {
+      "block_id": "blk_positive",
+      "type": "input",
+      "name": "Positive Review Input",
+      "description": "Asks what they enjoyed most",
+      "position_x": 420,
+      "position_y": 60,
+      "config": {
+        "text": "🎉 *Thank you for the high rating!*\n\nWhat did you like most about our platform or support? (Optional review):",
+        "save_to_variable": "feedback_text"
+      }
+    },
+    {
+      "block_id": "blk_improvement",
+      "type": "input",
+      "name": "Improvement Feedback Input",
+      "description": "Asks how we can do better",
+      "position_x": 420,
+      "position_y": 260,
+      "config": {
+        "text": "🙏 We're sorry to hear we didn't meet your expectations.\n\nPlease let us know what went wrong so our management team can fix it right away:",
+        "save_to_variable": "feedback_text"
+      }
+    },
+    {
+      "block_id": "blk_thanks",
+      "type": "message",
+      "name": "Survey Completed",
+      "description": "Final thank you note with coupon reward",
+      "position_x": 760,
+      "position_y": 160,
+      "config": {
+        "text": "🎁 *Thank you for your valuable feedback!*\n\nAs a token of our appreciation, here is a *10% OFF discount coupon* for your next order:\n\n🎟️ Coupon: *THANKYOU10*\n\nHave a wonderful day ahead!",
+        "buttons": [
+          { "key": "btn_shop", "text": "Visit Store", "type": "url", "value": "https://example.com" },
+          { "key": "btn_menu", "text": "Main Menu", "type": "reply", "value": "start" }
+        ]
+      }
+    }
+  ],
+  "connections": [
+    { "source_block_id": "start", "source_output": "rate_5", "target_block_id": "blk_positive" },
+    { "source_block_id": "start", "source_output": "rate_3", "target_block_id": "blk_positive" },
+    { "source_block_id": "start", "source_output": "rate_1", "target_block_id": "blk_improvement" },
+    { "source_block_id": "blk_positive", "source_output": "default", "target_block_id": "blk_thanks" },
+    { "source_block_id": "blk_improvement", "source_output": "default", "target_block_id": "blk_thanks" },
+    { "source_block_id": "blk_thanks", "source_output": "btn_menu", "target_block_id": "start" }
+  ]
+}

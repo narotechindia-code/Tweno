@@ -1,0 +1,65 @@
+{
+  "name": "TWENO BOT WhatsApp AI",
+  "description": "Enterprise AI auto-responder for WhatsApp incoming messages powered by NVIDIA Llama-3.1 and WAHA Gateway",
+  "version": "1.0.0",
+  "trigger": {
+    "name": "waha_webhook_trigger",
+    "displayName": "WAHA Incoming Webhook",
+    "type": "WEBHOOK",
+    "settings": {
+      "path": "tweno-whatsapp",
+      "method": "POST"
+    },
+    "valid": true,
+    "nextAction": {
+      "name": "filter_and_sanitize",
+      "displayName": "1. Filter & Loop Prevention",
+      "type": "CODE",
+      "settings": {
+        "sourceCode": {
+          "code": "export const code = async (inputs) => {\n  const body = inputs.webhook_body || inputs;\n  if (!body) return { shouldProcess: false };\n\n  const payload = body.payload || body;\n  const from = payload.from || payload.chatId || '';\n\n  // Ignore bot's own messages\n  if (payload.fromMe === true || payload.fromMe === 'true') {\n    return { shouldProcess: false };\n  }\n\n  // Ignore broadcast channels\n  if (!from || from.includes('@broadcast') || from === 'status@broadcast') {\n    return { shouldProcess: false };\n  }\n\n  // Extract message text\n  const messageText = (payload.body || payload.text || payload.caption || '').trim();\n  if (!messageText) {\n    return { shouldProcess: false };\n  }\n\n  return {\n    shouldProcess: true,\n    session: body.session || 'default',\n    chatId: from,\n    messageId: payload.id || payload.messageId || String(Date.now()),\n    senderName: payload._data?.notifyName || payload.pushName || 'Customer',\n    incomingMessage: messageText,\n    timestamp: payload.timestamp || Math.floor(Date.now() / 1000)\n  };\n};"
+        },
+        "input": {
+          "webhook_body": "{{trigger.body}}"
+        }
+      },
+      "valid": true,
+      "nextAction": {
+        "name": "nvidia_ai_completion",
+        "displayName": "2. NVIDIA AI Intelligence",
+        "type": "CODE",
+        "settings": {
+          "sourceCode": {
+            "code": "export const code = async (inputs) => {\n  if (!inputs.messageData?.shouldProcess) {\n    return { skipped: true };\n  }\n\n  const businessName = process.env.BUSINESS_NAME || 'Your Business';\n  const businessContact = process.env.BUSINESS_CONTACT || '+1-000-000-0000';\n  const modelName = process.env.NVIDIA_MODEL || 'meta/llama-3.1-8b-instruct';\n  const apiKey = process.env.NVIDIA_API_KEY;\n\n  const systemPrompt = `You are the official AI Assistant for ${businessName}. Current Year: 2026.\n\nKey Knowledge & Behavioral Rules:\n1. Direct & Factual Answers: Answer general knowledge questions directly and confidently.\n2. Business Representation:\n   - Company: ${businessName}\n   - Contact & Inquiries: ${businessContact}\n   - Core Domains: Software Development, WhatsApp & AI Automation, IT Solutions, Open-source Software, and Enterprise Customer Support.\n3. Tone & Formatting:\n   - Keep replies concise, clean, and conversational for WhatsApp (short paragraphs, bullet points, emojis).\n   - Never invent unauthorized prices or unverified business guarantees.\n4. Multilingual Support: Detect the user's language and respond naturally in the same language.`;\n\n  try {\n    const response = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {\n      method: 'POST',\n      headers: {\n        'Content-Type': 'application/json',\n        'Authorization': `Bearer ${apiKey}`\n      },\n      body: JSON.stringify({\n        model: modelName,\n        messages: [\n          { role: 'system', content: systemPrompt },\n          { role: 'user', content: inputs.messageData.incomingMessage }\n        ],\n        temperature: 0.5,\n        top_p: 0.9,\n        max_tokens: 350\n      })\n    });\n\n    const data = await response.json();\n    const replyText = data?.choices?.[0]?.message?.content || `Thank you for contacting ${businessName}. We have received your message.`;\n\n    return {\n      skipped: false,\n      session: inputs.messageData.session,\n      chatId: inputs.messageData.chatId,\n      replyText: replyText.trim()\n    };\n  } catch (err) {\n    return {\n      skipped: false,\n      session: inputs.messageData.session,\n      chatId: inputs.messageData.chatId,\n      replyText: `Thank you for contacting ${businessName}. How can we assist you today?`\n    };\n  }\n};"
+          },
+          "input": {
+            "messageData": "{{step_1}}"
+          }
+        },
+        "valid": true,
+        "nextAction": {
+          "name": "waha_dispatch_reply",
+          "displayName": "3. Dispatch WhatsApp Reply (WAHA)",
+          "type": "PIECE",
+          "pieceName": "@activepieces/piece-http",
+          "pieceVersion": "0.1.0",
+          "actionName": "send_request",
+          "input": {
+            "method": "POST",
+            "url": "http://host.docker.internal:3000/api/sendText",
+            "headers": {
+              "Content-Type": "application/json",
+              "X-Api-Key": "{{process.env.WAHA_API_KEY}}"
+            },
+            "body": {
+              "session": "{{step_2.session}}",
+              "chatId": "{{step_2.chatId}}",
+              "text": "{{step_2.replyText}}"
+            }
+          },
+          "valid": true
+        }
+      }
+    }
+  }
+}

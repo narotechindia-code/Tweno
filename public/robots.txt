@@ -1,0 +1,14 @@
+﻿User-agent: *
+Allow: /
+Allow: /features
+Allow: /integrations
+Allow: /solutions
+Allow: /developers
+Allow: /pricing
+Disallow: /home
+Disallow: /customers
+Disallow: /campaigns
+Disallow: /orders
+Disallow: /admin
+Disallow: /api/
+Sitemap: https://example.com/sitemap.xml

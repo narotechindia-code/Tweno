@@ -1,0 +1,55 @@
+services:
+  waha:
+    image: devlikeapro/waha:latest
+    container_name: waha
+    restart: unless-stopped
+    ports:
+      - "${WAHA_PORT:-3000}:3000"
+    environment:
+      - WAHA_API_KEY=${WAHA_API_KEY:?Set WAHA_API_KEY in .env}
+      - WAHA_DASHBOARD_USERNAME=${WAHA_DASHBOARD_USERNAME:-admin}
+      - WAHA_DASHBOARD_PASSWORD=${WAHA_DASHBOARD_PASSWORD:?Set WAHA_DASHBOARD_PASSWORD in .env}
+      - WHATSAPP_SWAGGER_USERNAME=${WHATSAPP_SWAGGER_USERNAME:-admin}
+      - WHATSAPP_SWAGGER_PASSWORD=${WHATSAPP_SWAGGER_PASSWORD:?Set WHATSAPP_SWAGGER_PASSWORD in .env}
+      - WHATSAPP_DEFAULT_ENGINE=${WHATSAPP_DEFAULT_ENGINE:-NOWEB}
+      - WAHA_LOG_LEVEL=${WAHA_LOG_LEVEL:-info}
+      - WAHA_WEBHOOK_URL=${WAHA_WEBHOOK_URL:-http://host.docker.internal:4000/api/v1/whatsapp/webhook}
+      - WAHA_WEBHOOK_EVENTS=${WAHA_WEBHOOK_EVENTS:-message,message.ack}
+    volumes:
+      - ./sessions:/app/.sessions
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:3000/api/server/version || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  activepieces:
+    image: activepieces/activepieces:latest
+    container_name: activepieces
+    restart: unless-stopped
+    ports:
+      - "${ACTIVEPIECES_PORT:-8080}:80"
+    environment:
+      - AP_ENVIRONMENT=production
+      - AP_ENCRYPTION_KEY=${AP_ENCRYPTION_KEY:?Set AP_ENCRYPTION_KEY (32 chars) in .env}
+      - AP_JWT_SECRET=${AP_JWT_SECRET:?Set AP_JWT_SECRET in .env}
+      - AP_FRONTEND_URL=${AP_FRONTEND_URL:-http://localhost:8080}
+      - AP_WEBHOOK_URL=${AP_WEBHOOK_URL:-http://localhost:8080}
+      - AP_EXECUTION_MODE=${AP_EXECUTION_MODE:-SANDBOXED}
+      - NVIDIA_API_KEY=${NVIDIA_API_KEY:-}
+      - WAHA_API_KEY=${WAHA_API_KEY:-}
+      - BUSINESS_NAME=${BUSINESS_NAME:-Your Organization}
+      - BUSINESS_CONTACT=${BUSINESS_CONTACT:-+1-000-000-0000}
+    volumes:
+      - ./activepieces_data:/root/.activepieces
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:80/api/v1/flags || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s

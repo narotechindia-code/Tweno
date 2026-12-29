@@ -1,0 +1,37 @@
+{
+  "name": "tweno",
+  "version": "1.0.0",
+  "description": "TWENO — Production-Grade Multi-Tenant Omnichannel Platform",
+  "main": "server/app.js",
+  "scripts": {
+    "start": "node server/app.js",
+    "dev": "node server/app.js",
+    "seed": "node server/database/init-system.js",
+    "test": "node scripts/run-all-tests.js",
+    "test:security": "node scripts/test-auth-security.js && node scripts/test-multi-tenant-isolation.js",
+    "test:audit": "node scripts/test-master-audit.js",
+    "test:verify": "node scripts/test-production-verification.js",
+    "release:build": "python scripts/build-open-source-release.py"
+  },
+  "keywords": [
+    "crm",
+    "whatsapp",
+    "email",
+    "sms",
+    "omnichannel",
+    "self-hosted",
+    "open-source",
+    "enterprise"
+  ],
+  "author": "TWENO Contributors",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.6.2",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^9.0.5"
+  }
+}

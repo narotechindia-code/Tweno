@@ -1,0 +1,148 @@
+{
+  "name": "E-Commerce Deals & Product Assistant",
+  "description": "Interactive storefront bot for exploring active discounts, featured products, order lookups, and AI recommendations.",
+  "category": "E-Commerce",
+  "trigger_keywords": ["offers", "deals", "discount", "shop", "products", "buy", "order"],
+  "viewport": { "x": 50, "y": 50, "zoom": 1 },
+  "variables": [
+    { "name": "customer_interest", "type": "string", "default_value": "all_deals", "description": "Category chosen by customer" },
+    { "name": "order_number", "type": "string", "default_value": "", "description": "Customer order number" }
+  ],
+  "blocks": [
+    {
+      "block_id": "start",
+      "type": "choice",
+      "name": "Welcome & Deals Menu",
+      "description": "Greeting and high-conversion offer navigation",
+      "position_x": 80,
+      "position_y": 120,
+      "config": {
+        "text": "👋 Welcome to *TwenoBot Store*!\n\n🔥 *Limited Time Deal:* Unlock up to 50% OFF on GPUs, Laptops, & Accessories!\n\nHow can we help you today?",
+        "options": [
+          { "key": "opt_deals", "text": "🔥 View 50% OFF Deals", "action": "flow_step" },
+          { "key": "opt_catalog", "text": "📦 Browse Products", "action": "flow_step" },
+          { "key": "opt_track", "text": "🚚 Track My Order", "action": "flow_step" }
+        ],
+        "footer": "TwenoBot E-Commerce"
+      }
+    },
+    {
+      "block_id": "blk_deals",
+      "type": "message",
+      "name": "Active Promotions & Coupons",
+      "description": "Displays latest active deals and coupon codes",
+      "position_x": 420,
+      "position_y": 40,
+      "config": {
+        "text": "🎉 *Current Live Special Offers:*\n\n1️⃣ *AMD & RTX Gaming GPUs* — Flat 50% OFF!\n2️⃣ *Enterprise Workstations* — 20% Instant Cashback\n3️⃣ *Free Express Shipping* on orders above ₹2,000!\n\n🎟️ Use Promo Code: *SAVE50* at checkout.\n\nVisit store: https://example.com",
+        "buttons": [
+          { "key": "btn_shop_now", "text": "🛒 Shop Now", "type": "url", "value": "https://example.com" },
+          { "key": "btn_call_sales", "text": "📞 Call Sales", "type": "phone", "value": "0000000000" },
+          { "key": "btn_back", "text": "↩️ Main Menu", "type": "reply", "value": "start" }
+        ],
+        "footer": "TwenoBot Promotions"
+      }
+    },
+    {
+      "block_id": "blk_catalog",
+      "type": "choice",
+      "name": "Product Categories",
+      "description": "Category selector for customer browsing",
+      "position_x": 420,
+      "position_y": 240,
+      "config": {
+        "text": "✨ *Select a Category to Explore:*",
+        "options": [
+          { "key": "cat_gpu", "text": "Graphics Cards (GPU)", "action": "flow_step" },
+          { "key": "cat_laptops", "text": "Laptops & Desktops", "action": "flow_step" },
+          { "key": "cat_acc", "text": "Peripherals & Audio", "action": "flow_step" }
+        ],
+        "footer": "Product Catalog"
+      }
+    },
+    {
+      "block_id": "blk_gpu_list",
+      "type": "message",
+      "name": "GPU Deals Showcase",
+      "description": "GPU models showcase with buy links",
+      "position_x": 760,
+      "position_y": 240,
+      "config": {
+        "text": "🎮 *Top GPU Picks on Sale:*\n\n• *AMD Radeon RX 7900 XTX* — ₹89,999 (~50% OFF~)\n• *AMD Radeon RX 7800 XT* — ₹49,999\n• *GeForce RTX 4070 Super* — ₹58,500\n\nAll items include 3-Year Brand Warranty & 7-Day Replacement.",
+        "buttons": [
+          { "key": "btn_buy_gpu", "text": "Order Online", "type": "url", "value": "https://example.com/products/gpu" },
+          { "key": "btn_call_buy", "text": "Call to Buy", "type": "phone", "value": "0000000000" },
+          { "key": "btn_main", "text": "Main Menu", "type": "reply", "value": "start" }
+        ]
+      }
+    },
+    {
+      "block_id": "blk_track_prompt",
+      "type": "input",
+      "name": "Order Number Input",
+      "description": "Prompt customer for their Order ID",
+      "position_x": 420,
+      "position_y": 440,
+      "config": {
+        "text": "🔍 *Track Your Order*\n\nPlease reply with your *Order Number* (e.g. `ORD-10023` or your 10-digit registered phone number):",
+        "save_to_variable": "order_number"
+      }
+    },
+    {
+      "block_id": "blk_lookup_order",
+      "type": "lookup_order",
+      "name": "Fetch Order from CRM",
+      "description": "Queries database for order status and tracking details",
+      "position_x": 760,
+      "position_y": 440,
+      "config": {
+        "save_to_variable": "order_number"
+      }
+    },
+    {
+      "block_id": "blk_order_found",
+      "type": "message",
+      "name": "Order Status Found",
+      "description": "Displays live delivery status to customer",
+      "position_x": 1100,
+      "position_y": 380,
+      "config": {
+        "text": "📦 *Order Status: {{order_status}}*\n\n• Order ID: *{{order_number}}*\n• Total Amount: *₹{{total_amount}}*\n• Tracking ID: *{{tracking_number}}*\n\nEstimated delivery within 24-48 business hours!",
+        "buttons": [
+          { "key": "btn_menu", "text": "Main Menu", "type": "reply", "value": "start" },
+          { "key": "btn_support", "text": "Talk to Support", "type": "reply", "value": "human_agent" }
+        ]
+      }
+    },
+    {
+      "block_id": "blk_order_not_found",
+      "type": "message",
+      "name": "Order Not Found",
+      "description": "Fallback if order is not located",
+      "position_x": 1100,
+      "position_y": 520,
+      "config": {
+        "text": "⚠️ We couldn't find an order matching that reference.\n\nOur team is ready to help you track it manually!",
+        "buttons": [
+          { "key": "btn_retry", "text": "Try Again", "type": "reply", "value": "blk_track_prompt" },
+          { "key": "btn_agent", "text": "Contact Support", "type": "phone", "value": "0000000000" }
+        ]
+      }
+    }
+  ],
+  "connections": [
+    { "source_block_id": "start", "source_output": "opt_deals", "target_block_id": "blk_deals" },
+    { "source_block_id": "start", "source_output": "opt_catalog", "target_block_id": "blk_catalog" },
+    { "source_block_id": "start", "source_output": "opt_track", "target_block_id": "blk_track_prompt" },
+    { "source_block_id": "blk_deals", "source_output": "btn_back", "target_block_id": "start" },
+    { "source_block_id": "blk_catalog", "source_output": "cat_gpu", "target_block_id": "blk_gpu_list" },
+    { "source_block_id": "blk_catalog", "source_output": "cat_laptops", "target_block_id": "blk_deals" },
+    { "source_block_id": "blk_catalog", "source_output": "cat_acc", "target_block_id": "blk_deals" },
+    { "source_block_id": "blk_gpu_list", "source_output": "btn_main", "target_block_id": "start" },
+    { "source_block_id": "blk_track_prompt", "source_output": "default", "target_block_id": "blk_lookup_order" },
+    { "source_block_id": "blk_lookup_order", "source_output": "found", "target_block_id": "blk_order_found" },
+    { "source_block_id": "blk_lookup_order", "source_output": "not_found", "target_block_id": "blk_order_not_found" },
+    { "source_block_id": "blk_order_found", "source_output": "btn_menu", "target_block_id": "start" },
+    { "source_block_id": "blk_order_not_found", "source_output": "btn_retry", "target_block_id": "blk_track_prompt" }
+  ]
+}

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TWENO — Omnichannel Customer Intelligence & Growth Platform</title>
+  <meta name="description" content="TWENO is the omnichannel platform uniting WhatsApp Business Cloud, Email, SMS, AI Knowledge Assistant, and automated campaign workflows into one seamless workspace.">
+  <meta name="keywords" content="All-in-one CRM, AI CRM Platform, WhatsApp Cloud API Marketing, Omnichannel Customer Support, WhatsApp Automation Bot, Unified Inbox, Customer 360 AI, Email and SMS Campaign Hub, Multi-Tenant SaaS CRM">
+  <meta name="author" content="TWENO">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://example.com/">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+
+  <!-- Open Graph / Facebook / WhatsApp Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:site_name" content="TWENO">
+  <meta property="og:title" content="TWENO — Omnichannel Customer Intelligence & Growth Platform">
+  <meta property="og:description" content="Unite WhatsApp Cloud API, Email Hub, SMS Gateway, and AI Knowledge Assistants into one unified, high-performance customer engagement platform.">
+  <meta property="og:image" content="https://example.com/assets/logo.png">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://example.com/">
+  <meta name="twitter:title" content="TWENO — Omnichannel Customer Intelligence Platform">
+  <meta name="twitter:description" content="One unified search and AI intelligence engine across customer conversations, order records, and omnichannel workflows.">
+  <meta name="twitter:image" content="https://example.com/assets/logo.png">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="/marketing/styles/marketing.css?v=mtcuz7fu">
+  <link rel="stylesheet" href="/styles/loader.css?v=mtcuz7fu">
+  <link rel="preload" as="image" href="/assets/logo.png" fetchpriority="high">
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('tweno-theme-mode') || localStorage.getItem('tweno_theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Comprehensive Schema.org JSON-LD (Aggressive SEO Rich Snippets) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://example.com/#organization",
+        "name": "TWENO",
+        "url": "https://example.com/",
+        "logo": "https://example.com/assets/logo.png",
+        "description": "Enterprise Omnichannel Customer Engagement & AI Platform."
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://example.com/#website",
+        "url": "https://example.com/",
+        "name": "TWENO",
+        "publisher": { "@id": "https://example.com/#organization" },
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://example.com/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://example.com/#software",
+        "name": "TWENO",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All (Web-based SaaS)",
+        "url": "https://example.com/",
+        "featureList": [
+          "Omnichannel Unified Inbox (WhatsApp, Email, SMS)",
+          "WhatsApp Cloud API Broadcast & Interactive Templates",
+          "Self-Learning AI Customer Assistant & Flow Automation",
+          "Multi-Tenant Organization & Workspace Isolation",
+          "Customer 360 Lifecycle & E-Commerce Order Sync",
+          "REST API for Developers & Inbound Webhook Ingress"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://example.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is TWENO?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TWENO is an omnichannel communication and customer intelligence platform that unifies WhatsApp Cloud API, Email Hub, SMS, and workflow automation into one single workspace."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does TWENO replace disconnected software tools?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rather than subscribing separately to a helpdesk, WhatsApp broadcast tool, email sender, and knowledge base, TWENO provides a unified customer inbox, flow automation engine, campaign scheduler, and customer 360 database out of the box."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does TWENO support WhatsApp Cloud API and official templates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, TWENO provides native integration with Meta WhatsApp Business Cloud API, supporting interactive quick-reply buttons, call-to-action cards, rich media templates, and webhook callbacks."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Universal Animated Hexagonal Logo Fullscreen Loader -->
+  <div id="fullscreen-penguin-loader" class="penguin-loader-overlay active">
+    <div class="hex-loader-background">
+      <div class="hex-loader-grid"></div>
+      <div class="hex-ambient-glow"></div>
+    </div>
+    <div class="hex-particles-track">
+      <span class="hex-particle hp1"></span>
+      <span class="hex-particle hp2"></span>
+      <span class="hex-particle hp3"></span>
+      <span class="hex-particle hp4"></span>
+      <span class="hex-particle hp5"></span>
+      <span class="hex-particle hp6"></span>
+      <span class="hex-particle hp7"></span>
+    </div>
+    <div class="hex-loader-center-stage">
+      <div class="hex-frame-container">
+        <svg class="hex-svg-overlay" viewBox="0 0 260 280">
+          <defs>
+            <linearGradient id="hexGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2563eb"/>
+              <stop offset="50%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+            <linearGradient id="hexGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="50%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#34d399"/>
+            </linearGradient>
+          </defs>
+          <path class="hex-path-track" d="M 130,20 L 240,80 L 240,200 L 130,260 L 20,200 L 20,80 Z"/>
+          <path id="hex-progress-stroke" class="hex-path-progress" d="M 130,20 L 240,80 L 240,200 L 130,260 L 20,200 L 20,80 Z" style="stroke-dashoffset: 704;"/>
+          <circle id="hex-node-1" class="hex-corner-node active" cx="130" cy="20"/>
+          <circle id="hex-node-2" class="hex-corner-node" cx="240" cy="80"/>
+          <circle id="hex-node-3" class="hex-corner-node" cx="240" cy="200"/>
+          <circle id="hex-node-4" class="hex-corner-node" cx="130" cy="260"/>
+          <circle id="hex-node-5" class="hex-corner-node" cx="20" cy="200"/>
+          <circle id="hex-node-6" class="hex-corner-node" cx="20" cy="80"/>
+        </svg>
+        <div class="hex-inner-badge">
+          <div class="hex-mascot-wrapper">
+            <img src="/assets/logo.png" alt="TWENO Mascot" class="hex-logo-img" decoding="sync" fetchpriority="high" />
+          </div>
+        </div>
+        <div class="hex-walking-feet">
+          <div class="hex-foot left"></div>
+          <div class="hex-foot right"></div>
+        </div>
+        <div class="hex-walking-shadow"></div>
+      </div>
+      <div class="hex-loader-meta">
+        <div class="hex-percentage-pill">
+          <i class="fa fa-bolt-lightning"></i>
+          <span id="penguin-loader-pct">15%</span>
+        </div>
+        <h2 class="hex-loader-title">TWENO</h2>
+        <div class="hex-loader-status" id="penguin-loader-msg">
+          <i class="fa fa-circle-notch fa-spin"></i> Initializing omnichannel intelligence...
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE LERP CURSOR AMBIENT GLOW FOLLOWER -->
+  <div id="cursor-glow-follower" aria-hidden="true"></div>
+
+  <!-- DYNAMIC ANIMATED AURORA BACKGROUND -->
+  <div class="aurora-bg-container" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <!-- 1. STICKY GLASSMORPHIC NAVBAR -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="/" class="brand-group" aria-label="TWENO Home">
+        <div class="brand-badge">
+          <img src="/assets/logo.png" alt="TWENO Logo" class="brand-logo-img" />
+        </div>
+        <div class="brand-title">TWENO</div>
+      </a>
+
+      <nav class="nav-links" role="navigation" aria-label="Main Navigation">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#integrations" class="nav-link">Integrations</a>
+        <a href="#solutions" class="nav-link">Solutions</a>
+        <a href="#developers" class="nav-link">Developers</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Light / Dark Mode Toggle Button -->
+        <button type="button" class="btn-theme-toggle" id="theme-toggle-btn" title="Toggle Light / Dark Mode" aria-label="Toggle Theme">
+          <i class="fa fa-moon" id="theme-icon"></i>
+        </button>
+
+        <a href="/login" class="btn-nav-signin">Sign In</a>
+        <div class="magnetic-btn-wrap">
+          <a href="/login" class="btn-nav-cta">Get Started Free <i class="fa fa-arrow-right" style="font-size:11px;"></i></a>
+        </div>
+        
+        <button type="button" class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle navigation">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section class="hero-section" id="hero">
+    <canvas id="hero-particles-canvas" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="hero-content reveal-on-scroll">
+        <div class="hero-pill-badge">
+          <i class="fa fa-wand-magic-sparkles"></i> The All-in-One Omnichannel AI Engine
+        </div>
+        <h1 class="hero-title">
+          The <span class="gradient-text">all-in-one AI CRM</span> for customer intelligence
+        </h1>
+        <p class="hero-subtitle">
+          Unite WhatsApp Business Cloud, Email, SMS, customer history, and AI knowledge assistants in one high-performance workspace.
+        </p>
+
+        <div class="hero-cta-group">
+          <div class="magnetic-btn-wrap">
+            <a href="/login" class="btn-hero-primary">
+              <span>GET STARTED FOR FREE</span>
+              <i class="fa fa-arrow-right arrow-icon"></i>
+            </a>
+          </div>
+
+          <div class="hero-status-badge">
+            <span class="badge-dot"></span>
+            <span>Live WhatsApp, Email & SMS Omnichannel Sync Active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESKTOP APP WINDOW FRAME MOCKUP (INTERACTIVE LIVE TABS) -->
+      <div class="hero-mockup-wrapper reveal-on-scroll">
+        <div class="hero-mockup-window" id="hero-interactive-mockup">
+          <!-- Window Titlebar -->
+          <div class="mockup-titlebar">
+            <div class="traffic-lights">
+              <div class="traffic-dot dot-red"></div>
+              <div class="traffic-dot dot-yellow"></div>
+              <div class="traffic-dot dot-green"></div>
+            </div>
+            <div class="mockup-search-pill" id="mockup-header-search">
+              <i class="fa fa-magnifying-glass" style="font-size:11px;"></i>
+              <span id="mockup-search-text">Search customer history or ask AI... (⌘K)</span>
+            </div>
+            <div class="mockup-window-actions">
+              <i class="fa fa-bell"></i>
+              <i class="fa fa-gear"></i>
+            </div>
+          </div>
+
+          <!-- Window Workspace with Clickable Channel Tabs -->
+          <div class="mockup-workspace">
+            <!-- Sidebar Tabs -->
+            <div class="mockup-sidebar">
+              <button type="button" class="mockup-side-item active" data-mockup-tab="inbox">
+                <i class="fa fa-comments" style="color:#6366F1;"></i>
+                <span>Customer Inbox</span>
+                <span class="mockup-side-badge">12</span>
+              </button>
+              <button type="button" class="mockup-side-item" data-mockup-tab="whatsapp">
+                <i class="fa-brands fa-whatsapp" style="color:#25D366;"></i>
+                <span>WhatsApp Studio</span>
+              </button>
+              <button type="button" class="mockup-side-item" data-mockup-tab="email">
+                <i class="fa fa-envelope" style="color:#3B82F6;"></i>
+                <span>Email Hub</span>
+              </button>
+              <button type="button" class="mockup-side-item" data-mockup-tab="campaigns">
+                <i class="fa fa-bullhorn" style="color:#EC4899;"></i>
+                <span>Campaigns</span>
+              </button>
+              <button type="button" class="mockup-side-item" data-mockup-tab="knowledge">
+                <i class="fa fa-cubes" style="color:#F59E0B;"></i>
+                <span>Knowledge Base</span>
+              </button>
+              <button type="button" class="mockup-side-item" data-mockup-tab="automations">
+                <i class="fa fa-bolt" style="color:#10B981;"></i>
+                <span>Automations</span>
+              </button>
+            </div>
+
+            <!-- Chat Pane (Dynamically Replaces on Tab Click) -->
+            <div class="mockup-chat-pane">
+              <div class="mockup-message-thread" id="mockup-thread-container">
+                <!-- User Query -->
+                <div class="mockup-msg mockup-msg-user">
+                  <div class="mockup-avatar avatar-user"><i class="fa fa-user"></i></div>
+                  <div class="mockup-bubble" id="mockup-user-bubble">
+                    What are the active orders and recent WhatsApp interactions for Rajesh Sharma this week?
+                  </div>
+                </div>
+
+                <!-- AI Response -->
+                <div class="mockup-msg">
+                  <div class="mockup-avatar avatar-ai"><i class="fa fa-sparkles"></i></div>
+                  <div class="mockup-bubble" id="mockup-ai-bubble">
+                    <strong>Found 2 active orders and 1 WhatsApp inquiry:</strong><br>
+                    • <strong>Order #ORD-8821:</strong> ₹4,499 (Delivered via courier today at 11:30 AM)<br>
+                    • <strong>Order #ORD-8904:</strong> ₹1,250 (Processing • WhatsApp confirmation dispatched)<br>
+                    • <strong>Customer Note:</strong> Inquired about product catalog via WhatsApp. Lead tagged as <em>High Value</em>.
+                    <div class="mockup-citations" id="mockup-citations-container">
+                      <span class="mockup-citation-chip"><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i> WhatsApp Chat #4910</span>
+                      <span class="mockup-citation-chip"><i class="fa fa-box" style="color:#3B82F6;"></i> Orders Database</span>
+                      <span class="mockup-citation-chip"><i class="fa fa-shield-halved" style="color:#10B981;"></i> Verified Sync</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Input bar -->
+              <div class="mockup-input-bar">
+                <i class="fa fa-wand-magic-sparkles" style="color:#6366F1; font-size:13px;"></i>
+                <span class="mockup-input-placeholder" id="mockup-input-label">Ask anything about customers, orders, or automations...</span>
+                <div class="mockup-send-btn" id="mockup-send-trigger"><i class="fa fa-arrow-up"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. LOGOS STRIP -->
+  <section class="logos-section reveal-on-scroll" id="integrations">
+    <div class="container">
+      <div class="logos-title">Connects directly with all major messaging & cloud providers</div>
+      <div class="logos-grid">
+        <div class="logo-item"><i class="fa-brands fa-whatsapp" style="font-size:20px;"></i> WhatsApp Cloud</div>
+        <div class="logo-item"><i class="fa-brands fa-meta" style="font-size:18px;"></i> Meta Business</div>
+        <div class="logo-item"><i class="fa fa-brain" style="font-size:18px;"></i> OpenAI & LLaMA</div>
+        <div class="logo-item"><i class="fa fa-envelope" style="font-size:18px;"></i> Zoho SMTP</div>
+        <div class="logo-item"><i class="fa fa-cloud" style="font-size:18px;"></i> Cloudflare Edge</div>
+        <div class="logo-item"><i class="fa fa-comment-sms" style="font-size:18px;"></i> Fast2SMS & Twilio</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BENTO GRID 1: "Remember anything. Just ask a question." -->
+  <section class="bento-section" id="features">
+    <div class="container">
+      <div class="bento-header reveal-on-scroll">
+        <h2 class="bento-title">Remember anything.<br>Just ask a question.</h2>
+        <p class="bento-subtitle">Instant semantic search across all your customer conversations, support tickets, and past messages.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Top Wide Card: Spotlight Search -->
+        <div class="bento-card bento-card-wide reveal-on-scroll" id="spotlight-demo-card">
+          <div class="bento-card-title">One simple shortcut</div>
+          <div class="bento-card-desc">Find customer details, policies, and orders in seconds from anywhere in your workspace.</div>
+
+          <div class="spotlight-box">
+            <div class="spotlight-input-row">
+              <i class="fa fa-magnifying-glass" style="color:#6366F1;"></i>
+              <span id="spotlight-typed-text">refund policy for wholesale orders...</span>
+              <span class="spotlight-badge-key">⌘ K</span>
+            </div>
+            <div class="spotlight-results">
+              <div class="spotlight-result-item">
+                <i class="fa fa-file-lines" style="color:#3B82F6;"></i>
+                <span><strong>Refund Policy v3.2:</strong> 14-day warranty for wholesale accounts with automated approval.</span>
+              </div>
+              <div class="spotlight-result-item">
+                <i class="fa-brands fa-whatsapp" style="color:#25D366;"></i>
+                <span><strong>WhatsApp Template:</strong> <code>wholesale_refund_inquiry</code> (Ready to send)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Left Card: 3D Stacked Perspective Cards -->
+        <div class="bento-card reveal-on-scroll">
+          <div class="bento-card-title">Know your past conversations...</div>
+          <div class="bento-card-desc">Instant memory across WhatsApp messages, email threads, and SMS tickets.</div>
+
+          <div class="stacked-cards-container">
+            <div class="stacked-card-item">
+              <i class="fa-brands fa-whatsapp" style="color:#25D366;"></i>
+              <span>WhatsApp: "Can we get an invoice copy for order #8821?"</span>
+            </div>
+            <div class="stacked-card-item">
+              <i class="fa fa-envelope" style="color:#3B82F6;"></i>
+              <span>Email: "Contract approved for expansion rollout"</span>
+            </div>
+            <div class="stacked-card-item">
+              <i class="fa fa-comment-sms" style="color:#F59E0B;"></i>
+              <span>SMS: "OTP verified for client portal access"</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Right Card: Conversational Q&A -->
+        <div class="bento-card reveal-on-scroll">
+          <div class="bento-card-title">...or in somebody else's</div>
+          <div class="bento-card-desc">Ask AI questions across team knowledge without manual searching.</div>
+
+          <div class="spotlight-box" style="margin-top: 10px;">
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">
+              <i class="fa fa-user" style="margin-right:4px;"></i> "Who handled the recent product launch campaign?"
+            </div>
+            <div style="font-size:12.5px; color:var(--text-primary); background:var(--bg-surface-elevated); padding:10px; border-radius:8px; border:1px solid var(--border-subtle);">
+              <i class="fa fa-sparkles" style="color:#6366F1; margin-right:6px;"></i>
+              <strong>Support Lead</strong> deployed the campaign with a 94.2% delivery success rate.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Micro-Features -->
+      <div class="micro-features-row reveal-on-scroll">
+        <div class="micro-feature-item">
+          <div class="micro-feature-icon"><i class="fa fa-infinity"></i></div>
+          <div class="micro-feature-text">
+            <strong>Universal Sync</strong>
+            Real-time synchronization across your customer database and messaging channels.
+          </div>
+        </div>
+        <div class="micro-feature-item">
+          <div class="micro-feature-icon"><i class="fa fa-wand-magic-sparkles"></i></div>
+          <div class="micro-feature-text">
+            <strong>Zero Manual Tagging</strong>
+            AI automatically extracts intent, sentiments, customer phone numbers, and orders.
+          </div>
+        </div>
+        <div class="micro-feature-item">
+          <div class="micro-feature-icon"><i class="fa fa-shield-halved"></i></div>
+          <div class="micro-feature-text">
+            <strong>Enterprise Privacy</strong>
+            Your data is 100% tenant-isolated, encrypted at rest, and never used to train external models.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BENTO GRID 2: "More answers. No more organization." -->
+  <section class="bento-section" style="border-top: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="bento-header reveal-on-scroll">
+        <h2 class="bento-title">More answers.<br>No more organization.</h2>
+        <p class="bento-subtitle">Instant insights ready whenever customer inquiries arrive.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Top Wide Card: Markdown Table -->
+        <div class="bento-card bento-card-wide reveal-on-scroll">
+          <div class="bento-card-title">Structured performance at a glance</div>
+          <div class="bento-card-desc">All customer channels summarized in real time with response metrics.</div>
+
+          <div class="markdown-table-mockup">
+            <table>
+              <thead>
+                <tr>
+                  <th>Channel</th>
+                  <th>Inquiries Handled</th>
+                  <th>Avg Response</th>
+                  <th>Delivery Rate</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i> WhatsApp Cloud</td>
+                  <td>14,280</td>
+                  <td>1.2s (AI Auto)</td>
+                  <td>99.2%</td>
+                  <td><span style="color:#10B981; font-weight:700;">● Active</span></td>
+                </tr>
+                <tr>
+                  <td><i class="fa fa-envelope" style="color:#3B82F6;"></i> Zoho SMTP Relay</td>
+                  <td>8,190</td>
+                  <td>12s</td>
+                  <td>98.7%</td>
+                  <td><span style="color:#10B981; font-weight:700;">● Active</span></td>
+                </tr>
+                <tr>
+                  <td><i class="fa fa-comment-sms" style="color:#F59E0B;"></i> SMS Gateway</td>
+                  <td>3,450</td>
+                  <td>0.8s</td>
+                  <td>99.6%</td>
+                  <td><span style="color:#10B981; font-weight:700;">● Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Bottom Left Card: 12+ Integration Badges Grid -->
+        <div class="bento-card reveal-on-scroll">
+          <div class="bento-card-title">Connect your entire stack</div>
+          <div class="bento-card-desc">Seamless connectors linking your communication channels with business tools.</div>
+
+          <div class="integrations-badges-grid">
+            <div class="integration-badge-card"><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i><span>WhatsApp</span></div>
+            <div class="integration-badge-card"><i class="fa-brands fa-meta" style="color:#0081FB;"></i><span>Meta Cloud</span></div>
+            <div class="integration-badge-card"><i class="fa fa-envelope" style="color:#EA4335;"></i><span>Gmail</span></div>
+            <div class="integration-badge-card"><i class="fa fa-mail-bulk" style="color:#2563EB;"></i><span>Zoho Mail</span></div>
+            <div class="integration-badge-card"><i class="fa-brands fa-shopify" style="color:#96BF48;"></i><span>Shopify</span></div>
+            <div class="integration-badge-card"><i class="fa-brands fa-stripe" style="color:#635BFF;"></i><span>Stripe</span></div>
+            <div class="integration-badge-card"><i class="fa-brands fa-slack" style="color:#ECB22E;"></i><span>Slack</span></div>
+            <div class="integration-badge-card"><i class="fa fa-database" style="color:#336791;"></i><span>Postgres</span></div>
+            <div class="integration-badge-card"><i class="fa fa-cloud" style="color:#F38020;"></i><span>Cloudflare</span></div>
+            <div class="integration-badge-card"><i class="fa fa-qrcode" style="color:#10B981;"></i><span>UPI QR</span></div>
+            <div class="integration-badge-card"><i class="fa fa-robot" style="color:#8B5CF6;"></i><span>LLaMA 3.1</span></div>
+            <div class="integration-badge-card"><i class="fa fa-code" style="color:#06B6D4;"></i><span>Webhooks</span></div>
+          </div>
+        </div>
+
+        <!-- Bottom Right Card: Never Lose Context -->
+        <div class="bento-card reveal-on-scroll">
+          <div class="bento-card-title">Never lose customer context</div>
+          <div class="bento-card-desc">Complete customer profile attached to every live conversation automatically.</div>
+
+          <div class="spotlight-box" style="margin-top: 10px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:12px;">
+              <strong>Customer Profile: Priya V.</strong>
+              <span style="color:#10B981; font-weight:700;">Active Account</span>
+            </div>
+            <div style="font-size:12px; color:var(--text-secondary); line-height:1.5;">
+              • <strong>Channel:</strong> WhatsApp Business Verified<br>
+              • <strong>Order History:</strong> 8 completed purchases<br>
+              • <strong>Support Status:</strong> 100% resolved • Zero pending tickets
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Micro-Features -->
+      <div class="micro-features-row reveal-on-scroll">
+        <div class="micro-feature-item">
+          <div class="micro-feature-icon"><i class="fa fa-network-wired"></i></div>
+          <div class="micro-feature-text">
+            <strong>Unified Inbox</strong>
+            Manage WhatsApp, Email, and SMS from one unified multi-agent workspace.
+          </div>
+        </div>
+        <div class="micro-feature-item">
+          <div class="micro-feature-icon"><i class="fa fa-brain"></i></div>
+          <div class="micro-feature-text">
+            <strong>AI Auto-Reply</strong>
+            Drafts accurate, personalized responses using your company knowledge base.
+          </div>
+        </div>
+        <div class="micro-feature-item">
+          <div class="micro-feature-icon"><i class="fa fa-bolt"></i></div>
+          <div class="micro-feature-text">
+            <strong>Instant Delivery</strong>
+            High-speed message dispatch with global Cloudflare Anycast edge routing.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BENTO GRID 3: "Share and document. Zero writing required." -->
+  <section class="bento-section" style="border-top: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="bento-header reveal-on-scroll">
+        <h2 class="bento-title">Share and document.<br>Zero writing required.</h2>
+        <p class="bento-subtitle">Seamless collaboration and automated broadcast dispatch for your team.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Left Card: Sync in One Click -->
+        <div class="bento-card reveal-on-scroll">
+          <div class="bento-card-title">Broadcast in one click</div>
+          <div class="bento-card-desc">Send rich interactive templates with quick-reply buttons and media to target segments.</div>
+
+          <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:12px; padding:16px;">
+            <div style="font-size:12px; font-weight:700; color:#25D366; margin-bottom:6px;">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp Interactive Broadcast
+            </div>
+            <div style="font-size:12.5px; color:var(--text-primary); margin-bottom:12px;">
+              "Hello {{name}}, your order #{{order_id}} is out for delivery! Click below to track live."
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-nav-cta" style="padding:6px 12px; font-size:11px;"><i class="fa fa-truck"></i> Track Order</button>
+              <button type="button" class="btn-nav-signin" style="border:1px solid var(--border-subtle); font-size:11px; padding:6px 12px;">Support Desk</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: Team Workspace Permissions -->
+        <div class="bento-card reveal-on-scroll">
+          <div class="bento-card-title">Role-based team workspaces</div>
+          <div class="bento-card-desc">Granular permissions for support agents, campaign managers, and administrators.</div>
+
+          <div class="workspace-share-card">
+            <div class="workspace-role-row">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="avatar-item" style="width:24px; height:24px; font-size:10px; background:#4F46E5;">AD</div>
+                <span>admin@yourcompany.com</span>
+              </div>
+              <span class="role-pill">Super Admin</span>
+            </div>
+            <div class="workspace-role-row">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="avatar-item" style="width:24px; height:24px; font-size:10px; background:#06B6D4;">SA</div>
+                <span>agent@yourcompany.com</span>
+              </div>
+              <span class="role-pill" style="background:rgba(16,185,129,0.1); color:#10B981;">Support Agent</span>
+            </div>
+            <div class="workspace-role-row">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="avatar-item" style="width:24px; height:24px; font-size:10px; background:#F59E0B;">MK</div>
+                <span>marketing@yourcompany.com</span>
+              </div>
+              <span class="role-pill" style="background:rgba(245,158,11,0.1); color:#F59E0B;">Campaign Mgr</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Micro-Features -->
+      <div class="micro-features-row reveal-on-scroll">
+        <div class="micro-feature-item">
+          <div class="micro-feature-icon"><i class="fa fa-arrows-rotate"></i></div>
+          <div class="micro-feature-text">
+            <strong>Instant Sync</strong>
+            Updates reflect live in real time across all logged-in team members.
+          </div>
+        </div>
+        <div class="micro-feature-item">
+          <div class="micro-feature-icon"><i class="fa fa-users"></i></div>
+          <div class="micro-feature-text">
+            <strong>Smart Routing</strong>
+            Auto-assign customer chats based on agent availability and department.
+          </div>
+        </div>
+        <div class="micro-feature-item">
+          <div class="micro-feature-icon"><i class="fa fa-lock"></i></div>
+          <div class="micro-feature-text">
+            <strong>Complete Audit Log</strong>
+            Every message dispatch, login, and template change is securely recorded.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. BOTTOM BIG CTA -->
+  <section class="bottom-cta-section reveal-on-scroll" id="cta">
+    <div class="bottom-cta-glow"></div>
+    <div class="container">
+      <div class="cta-star-icon">
+        <i class="fa fa-wand-magic-sparkles"></i>
+      </div>
+      <h2 class="bottom-cta-title">
+        Start supercharging your<br>customer intelligence today.
+      </h2>
+      <div class="magnetic-btn-wrap">
+        <a href="/login" class="btn-hero-primary" style="display:inline-flex;">
+          <span>GET STARTED FOR FREE</span>
+          <i class="fa fa-arrow-right arrow-icon"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. MINIMALIST FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/logo.png" alt="TWENO" style="width:20px; height:20px; object-fit:contain;" />
+        <span>TWENO © 2026</span>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="#hero" class="footer-link">Home</a>
+        <a href="#features" class="footer-link">Features</a>
+        <a href="#integrations" class="footer-link">Integrations</a>
+        <a href="/developers" class="footer-link">API Docs</a>
+        <a href="/privacy" class="footer-link">Privacy Policy</a>
+        <a href="/terms" class="footer-link">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/scripts/components/loader.js?v=mtcuz7fu"></script>
+  <script src="/marketing/scripts/marketing.js?v=mtcuz7fu"></script>
+</body>
+</html>
