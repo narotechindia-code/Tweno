@@ -78,11 +78,15 @@
     if (nav) nav.classList.toggle("scrolled", y > 48);
     if (prefersReduced) return;
 
-    if (heroStage && y < 780) {
-      const p = Math.min(1, y / 560);
-      heroStage.style.transform = `translate3d(0, ${(p * 52).toFixed(1)}px, 0) scale(${(1 - p * 0.045).toFixed(4)})`;
-      heroStage.style.filter = p * 6.5 > 0.2 ? `blur(${(p * 6.5).toFixed(2)}px)` : "none";
-      heroStage.style.opacity = Math.max(0.2, 1 - p * 0.72).toFixed(3);
+    // Keep hero & Download button 100% crisp until scrolled well past them
+    if (heroStage && y < 1050) {
+      const blurStart = 280;
+      const p = y <= blurStart ? 0 : Math.min(1, (y - blurStart) / 560);
+      heroStage.style.transform = p === 0
+        ? "translate3d(0, 0, 0) scale(1)"
+        : `translate3d(0, ${(p * 42).toFixed(1)}px, 0) scale(${(1 - p * 0.035).toFixed(4)})`;
+      heroStage.style.filter = p * 3.5 > 0.15 ? `blur(${(p * 3.5).toFixed(2)}px)` : "none";
+      heroStage.style.opacity = Math.max(0.32, 1 - p * 0.62).toFixed(3);
     }
 
     if (workbench) {

@@ -261,14 +261,40 @@ body.revealed .hero-seq { opacity: 1; filter: blur(0px); transform: translateY(0
 .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; font-size: 12.5px; font-weight: 500; color: var(--ink-faint); }
 
 /* ── Creative 3D Interactive Product Preview Stage ──────────────────────── */
-.showcase-stage { position: relative; margin: 64px auto 0; max-width: 880px; perspective: 1500px; }
+.why-tweno-header {
+  max-width: 880px;
+  margin: 108px auto 26px;
+  text-align: left;
+  padding: 0 4px;
+}
 
-/* Orbiting Frosted Micro-Badges */
+.why-kicker {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber-deep);
+  margin-bottom: 4px;
+}
+
+.why-title {
+  margin: 0;
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.showcase-stage { position: relative; margin: 0 auto; max-width: 880px; perspective: 1500px; }
+
+/* Orbiting Frosted Micro-Badges (positioned cleanly outside the card chrome) */
 .float-badge {
   position: absolute; z-index: 6;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 9px 15px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(15, 15, 22, 0.08);
   box-shadow: 0 14px 34px rgba(11, 11, 16, 0.09);
@@ -277,8 +303,8 @@ body.revealed .hero-seq { opacity: 1; filter: blur(0px); transform: translateY(0
 }
 .float-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(10, 122, 66, 0.16); }
 .float-badge .dot.amber { background: var(--amber); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2); }
-.fb-left { top: 24px; left: -28px; animation: floatSlowA 6s ease-in-out infinite; }
-.fb-right { bottom: 34px; right: -26px; animation: floatSlowB 6.6s ease-in-out infinite; }
+.fb-left { top: -20px; right: 24px; animation: floatSlowA 6s ease-in-out infinite; }
+.fb-right { bottom: -18px; left: 28px; animation: floatSlowB 6.6s ease-in-out infinite; }
 @keyframes floatSlowA { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes floatSlowB { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
 

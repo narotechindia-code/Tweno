@@ -2,31 +2,31 @@
   {
     "tag_name": "v1.0.0",
     "name": "TWENO v1.0.0 \u2014 Open Source Business Edition",
-    "published_at": "2026-12-29T02:52:55Z",
+    "published_at": "2026-12-29T02:56:24Z",
     "prerelease": false,
     "draft": false,
     "files_count": 177,
-    "uncompressed_bytes": 9721675,
+    "uncompressed_bytes": 9722607,
     "leaks_detected": 0,
     "assets": [
       {
         "name": "tweno-v1.0.0-opensource.zip",
-        "size": 6976074,
-        "sha256": "57b8d17df50ab6539bee4e80830e349d5bb77da0e7cad10efed17a8d38499a60",
+        "size": 6976382,
+        "sha256": "51a15d98bd4a7c833f0c301da8d66db6275bf6201f7196f8ca81118df8d68b42",
         "kind": "zip",
         "local_url": "../release/tweno-v1.0.0-opensource.zip"
       },
       {
         "name": "tweno-v1.0.0-opensource.tar.gz",
-        "size": 6886836,
-        "sha256": "02ed27e2f51e28dabdf5ec8ec71c33bf816497b6be41f5c1e40e8b0a0ac80963",
+        "size": 6887182,
+        "sha256": "611ef3ce19d749f94b7f67ac0a1153237ac3184e02469cc3e8cd55b8b1557b6d",
         "kind": "tar.gz",
         "local_url": "../release/tweno-v1.0.0-opensource.tar.gz"
       },
       {
         "name": "SHA256SUMS.txt",
         "size": 193,
-        "sha256": "b137978c6302f4854bfc2770b7a43d185a219af7e4f9f617f239915d7f4a5da1",
+        "sha256": "987f07f12c18145b91d911e0a9f9904ad41488c1e103f5b08db0378e4f5f3f66",
         "kind": "checksums",
         "local_url": "../release/SHA256SUMS.txt"
       }
