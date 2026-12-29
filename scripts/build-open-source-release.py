@@ -162,9 +162,11 @@ def scan_bytes(rel_posix: str, data: bytes) -> list[str]:
         if regex.search(text):
             findings.append(f"{label} in {rel_posix}")
 
-    for label, regex in PRIVATE_IDENTIFIER_PATTERNS:
-        if regex.search(text):
-            findings.append(f"{label} in {rel_posix}")
+    # Public website pages intentionally include the studio credit link & email in the footer
+    if rel_posix not in {"site/index.html", "site/releases.html"}:
+        for label, regex in PRIVATE_IDENTIFIER_PATTERNS:
+            if regex.search(text):
+                findings.append(f"{label} in {rel_posix}")
 
     return findings
 

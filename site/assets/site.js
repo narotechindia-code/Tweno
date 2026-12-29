@@ -1,7 +1,7 @@
 (function () {
   const cfg = window.TWENO_CONFIG || {};
 
-  // Populate dynamic GitHub links
+  // Hydrate dynamic GitHub links
   document.querySelectorAll("[data-repo-link]").forEach((el) => {
     el.setAttribute("href", cfg.repoUrl || "#");
   });
@@ -24,12 +24,33 @@
   const nav = document.querySelector(".nav");
   const toggle = document.querySelector(".mobile-toggle");
   if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      nav.classList.toggle("open");
+    toggle.addEventListener("click", () => nav.classList.toggle("open"));
+  }
+
+  // Creative hero cursor spotlight
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    hero.addEventListener("mousemove", (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      hero.style.setProperty("--mx", `${x.toFixed(1)}%`);
+      hero.style.setProperty("--my", `${y.toFixed(1)}%`);
     });
   }
 
-  // Install / verify tab switching
+  // Subtle amber spotlight tracking on bento cards
+  document.querySelectorAll(".card").forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty("--cx", `${x}px`);
+      card.style.setProperty("--cy", `${y}px`);
+    });
+  });
+
+  // Tab switching (quick start & checksums)
   document.querySelectorAll("[data-tab-group]").forEach((group) => {
     const btns = group.querySelectorAll(".tab-btn");
     const panels = group.querySelectorAll(".tab-panel");
@@ -41,6 +62,19 @@
           p.classList.toggle("active", p.getAttribute("data-panel") === target)
         );
       });
+    });
+  });
+
+  // Interactive architecture step explorer
+  const archButtons = document.querySelectorAll(".arch-step-btn");
+  const archPanels = document.querySelectorAll(".arch-detail-panel");
+  archButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-arch");
+      archButtons.forEach((b) => b.classList.toggle("active", b === btn));
+      archPanels.forEach((p) =>
+        p.classList.toggle("active", p.getAttribute("data-arch-panel") === target)
+      );
     });
   });
 
@@ -87,7 +121,7 @@
     }
   });
 
-  // Scroll reveal animations
+  // Scroll reveal
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && reveals.length > 0) {
     const io = new IntersectionObserver(
@@ -106,7 +140,7 @@
     reveals.forEach((el) => el.classList.add("in"));
   }
 
-  // Format byte sizes cleanly
+  // Helpers
   function formatBytes(bytes) {
     if (!bytes || Number.isNaN(bytes)) return "—";
     if (bytes < 1024) return `${bytes} B`;
@@ -123,7 +157,7 @@
         day: "numeric",
       });
     } catch (e) {
-      return iso.slice(0, 10);
+      return String(iso).slice(0, 10);
     }
   }
 
@@ -185,23 +219,21 @@
       ? `<span>${rel.files_count} clean source files</span>`
       : "";
 
-    const cleanBadge = `<span class="badge badge-ok">0 secrets detected</span>`;
-
     return `
       <article class="release-card reveal in">
         <div class="release-card-head">
           <div>
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-              <span class="badge badge-neutral">${escapeHtml(rel.tag_name)}</span>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <span class="badge badge-amber">${escapeHtml(rel.tag_name)}</span>
               ${isLatest ? '<span class="badge badge-ok">Latest Release</span>' : ""}
               ${rel.prerelease ? '<span class="badge badge-no">Pre-release</span>' : ""}
-              ${cleanBadge}
+              <span class="badge badge-ok">0 secrets detected</span>
             </div>
             <h2 class="release-title">${escapeHtml(rel.name || rel.tag_name)}</h2>
             <div class="release-meta">
               <span>Published ${escapeHtml(formatDate(rel.published_at))}</span>
               ${statsBadge}
-              <span>Source: ${sourceType === "github" ? "GitHub Releases API" : "Verified Local Manifest"}</span>
+              <span>Source: ${sourceType === "github" ? "GitHub Releases API" : "Verified Build Manifest"}</span>
             </div>
           </div>
           ${
@@ -235,7 +267,6 @@ sha256sum -c SHA256SUMS.txt</pre>
     `;
   }
 
-  // Hydrate homepage stats & download links from releases.json / GitHub API
   async function loadReleaseData() {
     let releases = null;
     let source = "manifest";
@@ -271,7 +302,6 @@ sha256sum -c SHA256SUMS.txt</pre>
     const zipAsset = (latest.assets || []).find((a) => a.name.endsWith(".zip"));
     const tarAsset = (latest.assets || []).find((a) => a.name.endsWith(".tar.gz"));
 
-    // Update hero / footer download links on homepage
     if (zipAsset) {
       document.querySelectorAll("[data-download-zip]").forEach((el) => {
         el.setAttribute("href", zipAsset.browser_download_url || zipAsset.local_url);
@@ -289,19 +319,32 @@ sha256sum -c SHA256SUMS.txt</pre>
       if (zipAsset?.size) el.textContent = formatBytes(zipAsset.size);
     });
 
-    // Render releases page container
     const container = document.getElementById("releases-list");
     const statusEl = document.getElementById("release-source-label");
     if (statusEl) {
       statusEl.textContent =
         source === "github"
           ? `Synced live from github.com/${cfg.owner}/${cfg.repo}`
-          : "Showing verified build manifest — configure site/assets/config.js to sync live with GitHub Releases";
+          : "Showing verified build manifest";
     }
     if (container) {
       container.innerHTML = releases
         .map((rel, i) => renderReleaseCard(rel, i, source))
         .join("");
+      // Re-bind tab buttons inside dynamically rendered cards
+      container.querySelectorAll("[data-tab-group]").forEach((group) => {
+        const btns = group.querySelectorAll(".tab-btn");
+        const panels = group.querySelectorAll(".tab-panel");
+        btns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.getAttribute("data-tab");
+            btns.forEach((b) => b.classList.toggle("active", b === btn));
+            panels.forEach((p) =>
+              p.classList.toggle("active", p.getAttribute("data-panel") === target)
+            );
+          });
+        });
+      });
     }
   }
 

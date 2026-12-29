@@ -5,32 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TWENO — Open Source Omnichannel Platform</title>
   <meta name="description" content="Download TWENO open-source multi-tenant CRM for WhatsApp, Email, SMS, chatbot flows, and AI automation. Zero secrets, audited, self-hosted.">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
   <header class="nav">
     <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 6h16"/><path d="M12 6v12"/><path d="M7 18h10"/>
-          </svg>
-        </span>
+      <a href="index.html" class="brand" aria-label="TWENO Home">
+        <img src="assets/logo.png" alt="TWENO Logo" class="brand-logo">
         <span>TWENO</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#features">Features</a>
         <a href="#architecture">Architecture</a>
-        <a href="#security">Security Audit</a>
+        <a href="#security">Zero-Secret Audit</a>
         <a href="releases.html">Releases</a>
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-secondary btn-sm" data-repo-link href="#" target="_blank" rel="noopener">
+        <a class="btn btn-secondary btn-sm" data-repo-link href="https://github.com/narotechindia-code/Tweno" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
           GitHub
         </a>
@@ -43,51 +41,58 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Creative Hero -->
     <section class="hero">
-      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-dots" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <a href="releases.html" class="pill">
-          <span class="pill-dot"></span>
-          <span><strong data-version>v1.0.0</strong> Open Source Edition &middot; Verified Zero Secrets</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
+        <div class="hero-logo-wrap">
+          <img src="assets/logo.png" alt="TWENO" class="hero-logo">
+        </div>
+
+        <div>
+          <a href="releases.html" class="pill">
+            <span class="pill-dot pill-dot-amber"></span>
+            <span><strong data-version>v1.0.0</strong> Open Source Edition &middot; Zero Secrets Verified</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
 
         <h1>
           Self-hosted messaging.<br>
-          <span>Pure, clean source.</span>
+          <span class="hero-accent">Built clean. Owned by you.</span>
         </h1>
 
         <p class="hero-subtitle">
-          TWENO brings WhatsApp, Email, SMS, visual chatbot flows, and AI retrieval into one minimalist, multi-tenant Node.js platform — audited, sanitized, and ready for your own infrastructure.
+          TWENO unifies WhatsApp, Email, SMS, visual chatbot flows, and AI retrieval inside one minimalist, multi-tenant Node.js platform — audited, sanitized, and ready for businesses.
         </p>
 
         <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" data-download-zip href="../release/tweno-v1.0.0-opensource.zip" download>
+          <a class="btn btn-primary btn-lg" data-download-zip href="https://github.com/narotechindia-code/Tweno/releases/latest" download>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             Download Source (<span data-zip-size>.zip</span>)
           </a>
           <a class="btn btn-secondary btn-lg" href="releases.html">
-            View Releases &amp; Checksums
+            Releases &amp; Checksums
           </a>
         </div>
 
         <div class="trust-row">
-          <span class="trust-item">ISC License</span>
-          <span class="trust-item">&middot;</span>
-          <span class="trust-item">0 Credentials Included</span>
-          <span class="trust-item">&middot;</span>
-          <span class="trust-item">Node.js 18+ &amp; SQLite</span>
-          <span class="trust-item">&middot;</span>
-          <span class="trust-item">Docker &amp; Cloudflare Tunnel Ready</span>
+          <span>ISC License</span>
+          <span>&middot;</span>
+          <span>0 Credentials Bundled</span>
+          <span>&middot;</span>
+          <span>Node.js 18+ &amp; SQLite</span>
+          <span>&middot;</span>
+          <span>Docker &amp; Cloudflare Tunnel Ready</span>
         </div>
 
-        <!-- Interactive Quickstart Terminal -->
-        <div class="hero-terminal" data-tab-group>
+        <!-- Interactive Workbench Terminal -->
+        <div class="workbench" data-tab-group>
           <div class="terminal-bar">
             <div class="terminal-tabs" role="tablist">
               <button type="button" class="tab-btn active" data-tab="local">Local Setup</button>
-              <button type="button" class="tab-btn" data-tab="docker">Docker Services</button>
+              <button type="button" class="tab-btn" data-tab="docker">Docker Stack</button>
               <button type="button" class="tab-btn" data-tab="tunnel">Cloudflare Tunnel</button>
             </div>
             <button type="button" class="copy-btn" data-copy-target>
@@ -96,7 +101,7 @@
             </button>
           </div>
           <div class="tab-panel active" data-panel="local">
-            <pre class="terminal-body"><span class="comment"># Unzip clean release, install deps, configure your own .env</span>
+            <pre class="terminal-body"><span class="comment"># Unzip clean release, install dependencies &amp; start</span>
 <span class="prompt">$</span>npm install
 <span class="prompt">$</span>cp .env.example .env
 <span class="prompt">$</span>npm run seed
@@ -106,10 +111,10 @@
             <pre class="terminal-body"><span class="comment"># Optional: launch WAHA WhatsApp gateway &amp; Activepieces</span>
 <span class="prompt">$</span>cp .env.example .env  <span class="comment"># set WAHA_API_KEY, AP_ENCRYPTION_KEY, AP_JWT_SECRET</span>
 <span class="prompt">$</span>docker compose up -d
-<span class="prompt">$</span>npm start  <span class="comment"># connects automatically to localhost:3000</span></pre>
+<span class="prompt">$</span>npm start  <span class="comment"># connects cleanly to localhost:3000</span></pre>
           </div>
           <div class="tab-panel" data-panel="tunnel">
-            <pre class="terminal-body"><span class="comment"># Expose securely over HTTPS via your own Cloudflare Tunnel</span>
+            <pre class="terminal-body"><span class="comment"># Publish securely over HTTPS with your own Cloudflare Tunnel</span>
 <span class="prompt">$</span>export NODE_ENV=production
 <span class="prompt">$</span>export PUBLIC_APP_URL=https://app.yourdomain.com
 <span class="prompt">$</span>export ALLOWED_ORIGINS=https://app.yourdomain.com
@@ -119,25 +124,52 @@
       </div>
     </section>
 
-    <!-- Minimal Stats Strip -->
-    <section class="section" style="padding: 48px 0 24px;">
+    <!-- Minimalist Infinite Marquee -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-pill"><span></span>WhatsApp Cloud API</div>
+        <div class="marquee-pill"><span></span>Self-Hosted WAHA</div>
+        <div class="marquee-pill"><span></span>SMTP Email Hub</div>
+        <div class="marquee-pill"><span></span>SMS Gateways</div>
+        <div class="marquee-pill"><span></span>Visual FlowEngine</div>
+        <div class="marquee-pill"><span></span>KnowBot RAG AI</div>
+        <div class="marquee-pill"><span></span>Multi-Tenant RBAC</div>
+        <div class="marquee-pill"><span></span>Zero Secrets Audited</div>
+        <div class="marquee-pill"><span></span>SHA-256 Verified</div>
+        <div class="marquee-pill"><span></span>Docker Ready</div>
+        <!-- Duplicate for seamless loop -->
+        <div class="marquee-pill"><span></span>WhatsApp Cloud API</div>
+        <div class="marquee-pill"><span></span>Self-Hosted WAHA</div>
+        <div class="marquee-pill"><span></span>SMTP Email Hub</div>
+        <div class="marquee-pill"><span></span>SMS Gateways</div>
+        <div class="marquee-pill"><span></span>Visual FlowEngine</div>
+        <div class="marquee-pill"><span></span>KnowBot RAG AI</div>
+        <div class="marquee-pill"><span></span>Multi-Tenant RBAC</div>
+        <div class="marquee-pill"><span></span>Zero Secrets Audited</div>
+        <div class="marquee-pill"><span></span>SHA-256 Verified</div>
+        <div class="marquee-pill"><span></span>Docker Ready</div>
+      </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <section class="section" style="padding: 52px 0 20px;">
       <div class="container">
         <div class="stats-grid reveal">
           <div class="stat-cell">
-            <div class="stat-value" data-file-count>—</div>
+            <div class="stat-value" data-file-count>176</div>
             <div class="stat-label">Clean packaged source files</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-value">0</div>
+            <div class="stat-value amber">0</div>
             <div class="stat-label">Secrets, keys, or .env files bundled</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-value">3</div>
-            <div class="stat-label">Native channels (WhatsApp, Email, SMS)</div>
+            <div class="stat-value">68/68</div>
+            <div class="stat-label">Automated security checks passing</div>
           </div>
           <div class="stat-cell">
             <div class="stat-value">SHA-256</div>
-            <div class="stat-label">Signed integrity checksums per release</div>
+            <div class="stat-label">Verified integrity checksums</div>
           </div>
         </div>
       </div>
@@ -148,96 +180,130 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Capabilities</span>
-          <h2>Everything a business needs, without lock-in.</h2>
-          <p>Run the entire omnichannel stack on a single machine or inside Docker, with strict tenant isolation built into every route.</p>
+          <h2>Everything a business needs. Zero lock-in.</h2>
+          <p>Run the entire omnichannel workspace on your own machine or server with multi-tenant security wired into every endpoint.</p>
         </div>
 
         <div class="bento">
           <article class="card card-wide reveal">
             <div class="icon-box" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             </div>
             <h3>Unified Omnichannel Inbox</h3>
-            <p>Handle WhatsApp (self-hosted WAHA or Meta Official Cloud API), Email (SMTP), and SMS (Fast2SMS, Twilio, or custom HTTP gateway) from one fast multi-agent queue with team routing and quick replies.</p>
+            <p>Manage WhatsApp (self-hosted WAHA or Meta Official Cloud API), Email (SMTP), and SMS (Fast2SMS, Twilio, or custom HTTP gateway) from one fast multi-agent queue with team routing, quick replies, and Customer 360 timelines.</p>
           </article>
 
           <article class="card reveal">
             <div class="icon-box" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
             </div>
             <h3>Multi-Tenant &amp; RBAC</h3>
-            <p>Parameterized <code>organization_id</code> scoping across tables, role guards, JWT + 2FA login, and immutable audit logging.</p>
+            <p>Parameterized <code>organization_id</code> scoping across tables, role guards, JWT + 2FA auth, and immutable audit logs.</p>
           </article>
 
           <article class="card reveal">
             <div class="icon-box" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a2 2 0 0 1 2 2V14"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a2 2 0 0 1 2 2V14"/></svg>
             </div>
             <h3>Visual FlowEngine</h3>
-            <p>State-machine chatbot builder with variable interpolation, condition branching, working hours, delayed jobs, and agent handoff.</p>
+            <p>State-machine chatbot builder with variables, branching, working hours, delayed queues, webhooks, and agent handoff.</p>
           </article>
 
           <article class="card reveal">
             <div class="icon-box" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </div>
             <h3>KnowBot RAG Engine</h3>
-            <p>Ingest internal documents and policies so AI replies stay grounded in your own business knowledge base.</p>
+            <p>Ingest internal documents and policies so AI answers stay strictly grounded in your own business knowledge base.</p>
           </article>
 
           <article class="card reveal">
             <div class="icon-box" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
             </div>
             <h3>Hardened by Default</h3>
-            <p>Server-verified captcha, CSPRNG hashed OTPs, strict CORS allowlists, SSRF redirect guards, and fail-closed webhook tokens.</p>
+            <p>Server-verified captcha, CSPRNG hashed OTPs, strict CORS allowlists, SSRF redirect guards, and fail-closed webhook secrets.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Architecture -->
+    <!-- Interactive Architecture Explorer -->
     <section id="architecture" class="section section-subtle">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Architecture</span>
-          <h2>Simple stack. Zero bloat.</h2>
-          <p>Built on Express and native SQLite WAL mode, with optional containers for WhatsApp sessions and external workflows.</p>
+          <h2>Click through how TWENO flows.</h2>
+          <p>Lightweight Express core paired with native SQLite WAL mode and optional containers for WhatsApp sessions and workflows.</p>
         </div>
 
-        <div class="arch-strip reveal">
-          <div class="arch-node">
-            <div class="arch-node-tag">01 / INGRESS</div>
-            <h4>Channels &amp; Reverse Proxy</h4>
-            <p>Meta Cloud API, WAHA webhooks, SMTP, SMS receipts, and your own domain or Cloudflare Tunnel.</p>
+        <div class="arch-explorer reveal">
+          <div class="arch-steps" role="tablist">
+            <button type="button" class="arch-step-btn active" data-arch="ingress">
+              <div class="arch-step-tag">01 / INGRESS</div>
+              <h4>Channels &amp; Tunnel</h4>
+              <p>Receive webhooks securely over HTTPS.</p>
+            </button>
+            <button type="button" class="arch-step-btn" data-arch="core">
+              <div class="arch-step-tag">02 / CORE (:4000)</div>
+              <h4>Node.js Engine &amp; Guards</h4>
+              <p>Auth, RBAC, flows, campaigns, and AI.</p>
+            </button>
+            <button type="button" class="arch-step-btn" data-arch="storage">
+              <div class="arch-step-tag">03 / STORAGE</div>
+              <h4>SQLite + Optional Cloud</h4>
+              <p>Zero external database required to start.</p>
+            </button>
           </div>
-          <div class="arch-arrow" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-4-4 4 4-4 4"/></svg>
-          </div>
-          <div class="arch-node">
-            <div class="arch-node-tag">02 / CORE (:4000)</div>
-            <h4>TWENO Node.js Server</h4>
-            <p>REST API, FlowEngine, AutomationEngine, CampaignWorker, SequenceWorker, and JWT/RBAC middleware.</p>
-          </div>
-          <div class="arch-arrow" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14m-4-4 4 4-4 4"/></svg>
-          </div>
-          <div class="arch-node">
-            <div class="arch-node-tag">03 / STORAGE</div>
-            <h4>Local SQLite + Optional S3</h4>
-            <p>Fresh schema auto-initializes on boot. Plug in S3, Cloudflare R2, Supabase Storage, or local disk.</p>
+
+          <div class="arch-detail-card">
+            <div class="arch-detail-panel active" data-arch-panel="ingress">
+              <span class="badge badge-amber" style="margin-bottom:14px;">Layer 01 &middot; Edge &amp; Webhooks</span>
+              <h3>Connect any channel through your own domain</h3>
+              <p>Inbound messages and delivery receipts from Meta WhatsApp Cloud API, self-hosted WAHA, SMTP relays, and SMS gateways arrive through fail-closed verified webhook routes — works locally, behind Nginx, or over Cloudflare Tunnel.</p>
+              <div class="chip-row">
+                <span class="chip">META_VERIFY_TOKEN</span>
+                <span class="chip">WEBHOOK_INGEST_SECRET</span>
+                <span class="chip">WAHA_WEBHOOK_SECRET</span>
+                <span class="chip">SHOPIFY_WEBHOOK_SECRET</span>
+              </div>
+            </div>
+
+            <div class="arch-detail-panel" data-arch-panel="core">
+              <span class="badge badge-amber" style="margin-bottom:14px;">Layer 02 &middot; Express Core</span>
+              <h3>Hardened APIs, flows, and background workers</h3>
+              <p>A single Express process powers the REST API, single-page workspace, FlowEngine state machine, AutomationEngine, CampaignWorker, SequenceWorker, and SessionTimeoutWorker — protected by parameterized tenant queries and SSRF-safe HTTP fetching.</p>
+              <div class="chip-row">
+                <span class="chip">server/app.js</span>
+                <span class="chip">flowEngine.js</span>
+                <span class="chip">safeFetch.js</span>
+                <span class="chip">fileValidator.js</span>
+              </div>
+            </div>
+
+            <div class="arch-detail-panel" data-arch-panel="storage">
+              <span class="badge badge-amber" style="margin-bottom:14px;">Layer 03 &middot; Persistence</span>
+              <h3>Auto-initialized fresh schema on first launch</h3>
+              <p>Running <code>npm run seed</code> initializes every table and column in native SQLite WAL mode with zero sample leaks. Store uploaded media on local disk or connect S3, Cloudflare R2, Backblaze B2, or Supabase Storage.</p>
+              <div class="chip-row">
+                <span class="chip">node:sqlite WAL</span>
+                <span class="chip">Cloudflare R2</span>
+                <span class="chip">Amazon S3</span>
+                <span class="chip">Supabase Storage</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Zero-Secret Verification -->
+    <!-- Zero-Secret Audit -->
     <section id="security" class="section">
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Clean Release Guarantee</span>
           <h2>Audited for public open-source sharing.</h2>
-          <p>Every downloadable archive is produced by <code>scripts/build-open-source-release.py</code>, which enforces a strict exclusion list and fails closed on any secret pattern.</p>
+          <p>Every archive is generated by <code>scripts/build-open-source-release.py</code>, which enforces a strict exclusion list and fails closed on any secret pattern.</p>
         </div>
 
         <div class="audit-grid">
@@ -249,7 +315,7 @@
             <ul class="check-list">
               <li><span class="dot" style="color:var(--ok);">&#10003;</span><span>Hardened backend source (<code>server/</code>) &amp; frontend SPA (<code>public/</code>)</span></li>
               <li><span class="dot" style="color:var(--ok);">&#10003;</span><span>Sanitized environment template (<code>.env.example</code>)</span></li>
-              <li><span class="dot" style="color:var(--ok);">&#10003;</span><span>Fresh database schema with idempotent migrations (<code>db.js</code>)</span></li>
+              <li><span class="dot" style="color:var(--ok);">&#10003;</span><span>Complete fresh database schema &amp; migrations (<code>db.js</code>)</span></li>
               <li><span class="dot" style="color:var(--ok);">&#10003;</span><span>Docker Compose template, flow templates &amp; documentation</span></li>
               <li><span class="dot" style="color:var(--ok);">&#10003;</span><span>GitHub Actions CI, Pages &amp; automated Release workflows</span></li>
               <li><span class="dot" style="color:var(--ok);">&#10003;</span><span><code>RELEASE_MANIFEST.json</code> &amp; <code>SHA256SUMS.txt</code></span></li>
@@ -262,43 +328,62 @@
               <span class="badge badge-no">Never Shipped</span>
             </div>
             <ul class="check-list">
-              <li><span class="dot" style="color:var(--no);">&times;</span><span>All <code>.env</code> files and production secrets or API keys</span></li>
+              <li><span class="dot" style="color:var(--no);">&times;</span><span>All <code>.env</code> files, production secrets, and API keys</span></li>
               <li><span class="dot" style="color:var(--no);">&times;</span><span>SQLite databases, WAL/SHM journals, and uploads (<code>data/</code>)</span></li>
               <li><span class="dot" style="color:var(--no);">&times;</span><span>Cloudflare Tunnel keys and hostnames (<code>.cloudflared/</code>)</span></li>
               <li><span class="dot" style="color:var(--no);">&times;</span><span>WhatsApp session credentials &amp; tokens (<code>sessions/</code>)</span></li>
               <li><span class="dot" style="color:var(--no);">&times;</span><span>Activepieces runtime storage (<code>activepieces_data/</code>)</span></li>
-              <li><span class="dot" style="color:var(--no);">&times;</span><span>Backups, logs, <code>node_modules/</code>, and local machine diagnostics</span></li>
+              <li><span class="dot" style="color:var(--no);">&times;</span><span>Backups, logs, <code>node_modules/</code>, and local diagnostics</span></li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Final CTA -->
-    <section class="section" style="padding-top: 12px;">
+    <!-- Rounded Contrast CTA Card -->
+    <section class="section" style="padding-top: 8px; padding-bottom: 58px;">
       <div class="container">
-        <div class="cta-box reveal">
-          <h2>Ready to deploy your own instance?</h2>
-          <p>Download the verified open-source archive directly, or inspect checksums and release notes on the GitHub Releases page.</p>
-          <div class="hero-cta" style="margin-bottom:0;">
-            <a class="btn btn-primary btn-lg" data-download-zip href="../release/tweno-v1.0.0-opensource.zip" download>Download .zip</a>
-            <a class="btn btn-secondary btn-lg" data-download-tar href="../release/tweno-v1.0.0-opensource.tar.gz" download>Download .tar.gz</a>
-            <a class="btn btn-ghost btn-lg" href="releases.html">All Releases &rarr;</a>
+        <div class="dark-cta reveal">
+          <div class="dark-cta-copy">
+            <div class="dark-cta-brand">
+              <img src="assets/logo.png" alt="TWENO Logo">
+              <span>TWENO Open Source &middot; <span data-version>v1.0.0</span></span>
+            </div>
+            <h2>Ready to run on your own infrastructure?</h2>
+            <p>Clean, lightweight, and verified free of credentials. Grab the latest release archive or browse SHA-256 checksums.</p>
+          </div>
+          <div class="dark-cta-actions">
+            <a class="btn btn-white btn-lg" data-download-zip href="https://github.com/narotechindia-code/Tweno/releases/latest" download>Download .zip</a>
+            <a class="btn btn-outline-light btn-lg" href="releases.html">View Releases</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Kesari-Style Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div><strong>TWENO</strong> &middot; Open Source under the ISC License.</div>
-      <div class="footer-links">
-        <a href="releases.html">Releases</a>
-        <a data-repo-link href="#" target="_blank" rel="noopener">GitHub</a>
-        <a data-repo-file="SECURITY.md" href="../SECURITY.md">Security</a>
-        <a data-repo-file="CHANGELOG.md" href="../CHANGELOG.md">Changelog</a>
-        <a data-repo-file="LICENSE" href="../LICENSE">License</a>
+      <div class="footer-left">
+        <div class="footer-credit">TWENO - 2026 - By <a href="https://narotech.in" target="_blank" rel="noopener noreferrer">Narotech Studio</a></div>
+        <a class="footer-email" href="mailto:contact@narotech.in">contact@narotech.in</a>
+      </div>
+      <div class="footer-social" aria-label="Narotech Studio Social Links">
+        <a class="social-link" href="https://x.com/Narotech_in" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a class="social-link" href="https://www.instagram.com/narotech.in" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="social-link" href="https://www.threads.com/@narotech.in" target="_blank" rel="noopener noreferrer" aria-label="Threads">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.84c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
+        </a>
+        <a class="social-link" href="https://youtube.com/@narotechofc" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a class="social-link" href="https://github.com/narotechindia-code" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+        </a>
       </div>
     </div>
   </footer>
