@@ -12,27 +12,56 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body>
+<body class="is-loading">
+  <!-- Cinematic Opening Curtain Loader -->
+  <div id="cine-loader" class="cine-loader" aria-hidden="true">
+    <div class="loader-emblem">
+      <div class="loader-ring"></div>
+      <img src="assets/logo.png" alt="" class="loader-logo">
+    </div>
+    <div class="loader-bar-wrap">
+      <div id="loader-bar" class="loader-bar"></div>
+    </div>
+    <div class="loader-meta">
+      <span>Releases</span>
+      <span class="loader-pct" id="loader-pct">0%</span>
+    </div>
+  </div>
+
+  <!-- Smooth Page Transition Veil & Editorial Film Grain -->
+  <div class="page-veil" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Frosted Blur Orbs -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
   <header class="nav">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand" aria-label="TWENO Home">
-        <img src="assets/logo.png" alt="TWENO Logo" class="brand-logo">
-        <span>TWENO</span>
-      </a>
+    <div class="nav-shell">
+      <div class="nav-inner">
+        <a href="index.html" class="brand" aria-label="TWENO Home">
+          <img src="assets/logo.png" alt="TWENO Logo" class="brand-logo">
+          <span>TWENO</span>
+        </a>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="index.html#features">Features</a>
-        <a href="index.html#architecture">Architecture</a>
-        <a href="index.html#security">Zero-Secret Audit</a>
-        <a href="releases.html" class="active">Releases</a>
-      </nav>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#architecture">Architecture</a>
+          <a href="index.html#security">Security</a>
+          <a href="releases.html" class="active">Releases</a>
+        </nav>
 
-      <div class="nav-actions">
-        <a class="btn btn-secondary btn-sm" data-repo-link href="https://github.com/narotechindia-code/Tweno" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-primary btn-sm" href="index.html">Overview</a>
-        <button type="button" class="mobile-toggle" aria-label="Toggle menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+        <div class="nav-actions">
+          <a class="btn btn-secondary btn-sm" data-repo-link href="https://github.com/narotechindia-code/Tweno" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary btn-sm" href="index.html">Overview</a>
+          <button type="button" class="mobile-toggle" aria-label="Toggle menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -41,7 +70,7 @@
     <section class="page-hero">
       <div class="hero-dots" aria-hidden="true"></div>
       <div class="container">
-        <div class="page-hero-flex">
+        <div class="page-hero-flex hero-seq" style="--d: 60ms;">
           <div class="page-hero-logo">
             <img src="assets/logo.png" alt="TWENO Logo">
           </div>
@@ -51,16 +80,16 @@
             <p>Verified, zero-secret source code packages built automatically for Windows, Linux, and macOS. No credentials, databases, or tunnel keys are ever included.</p>
           </div>
         </div>
-        <div class="release-source-note">
+        <div class="release-source-note hero-seq" style="--d: 180ms;">
           <span class="pill-dot"></span>
           <span id="release-source-label">Loading release manifest&hellip;</span>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 42px; padding-bottom: 58px;">
+    <section class="section" style="padding-top: 44px; padding-bottom: 64px;">
       <div class="container">
-        <div id="releases-list">
+        <div id="releases-list" class="hero-seq" style="--d: 260ms;">
           <article class="release-card">
             <div class="release-card-body">
               <p style="margin:0;color:var(--ink-soft);font-size:14px;">Loading latest release packages from GitHub Releases&hellip;</p>
@@ -69,7 +98,7 @@
         </div>
 
         <div class="audit-grid" style="margin-top: 34px;">
-          <div class="audit-card">
+          <div class="audit-card cine" style="--sd: 40ms;">
             <h3 style="margin:0 0 14px;font-size:17px;">System Requirements</h3>
             <ul class="check-list">
               <li><span class="dot" style="color:var(--amber-deep);">&bull;</span><span><strong>Node.js 18+</strong> (Node.js 22+ recommended for built-in <code>node:sqlite</code>)</span></li>
@@ -79,7 +108,7 @@
             </ul>
           </div>
 
-          <div class="audit-card">
+          <div class="audit-card cine" style="--sd: 120ms;">
             <h3 style="margin:0 0 12px;font-size:17px;">Publishing a New Release</h3>
             <p style="margin:0 0 12px;font-size:14px;color:var(--ink-soft);">Push any semantic version tag to trigger <code>.github/workflows/release.yml</code>, which scans every file, generates checksums, and attaches clean archives automatically.</p>
             <div class="verify-box" data-tab-group style="margin-top:0;">
